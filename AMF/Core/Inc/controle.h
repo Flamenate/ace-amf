@@ -14,7 +14,8 @@
 #define R				1.5f 	// [ohm]
 #define I_MAX			1.5f	// [A]
 #define P_MAX			I_MAX * I_MAX * R // [W]
-#define ADC_MAX			3723.0f	// Pour 1.5A l'ampli donne 3V -> ADC_MAX = 3.0*4095/3.3
+#define ADC_I_MAX		3723.0f	// Pour 1.5A l'ampli donne 3V -> ADC_I_MAX = 3.0*4095/3.3
+#define ADC_V_MAX		3537.0f // ADC_V_MAX = VCC * 4095 / 3.3
 #define IIR_ALPHA		0.3f
 
 void VL53L0X_config(VL53L0X_Dev_t *hvl53l0x, I2C_HandleTypeDef *hi2c, VL53L0X_Error *status);

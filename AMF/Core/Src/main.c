@@ -110,7 +110,7 @@ int main(void)
 	HAL_TIM_PWM_Start(&htim3, TIM_CHANNEL_1);
 
 	// Convertion ADC lancées pour TRGO du TIM3
-	HAL_ADC_Start_DMA(&hadc1, &adc_raw, 1);
+	HAL_ADC_Start_DMA(&hadc1, (uint32_t *)adc_raw, 2);
 	__HAL_DMA_DISABLE_IT(hadc1.DMA_Handle, DMA_IT_HT);
 
   /* USER CODE END 2 */

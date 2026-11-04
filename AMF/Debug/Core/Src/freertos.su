@@ -1,5 +1,5 @@
-../Core/Src/freertos.c:110:6:vApplicationStackOverflowHook	24	static,ignoring_inline_asm
-../Core/Src/freertos.c:129:6:MX_FREERTOS_Init	8	static
-../Core/Src/freertos.c:182:6:ctrl_courant	24	static
-../Core/Src/freertos.c:216:6:ctrl_position	24	static
-../Core/Src/freertos.c:252:6:test_task	56	static
+../Core/Src/freertos.c:111:6:vApplicationStackOverflowHook	88	static,ignoring_inline_asm
+../Core/Src/freertos.c:135:6:MX_FREERTOS_Init	8	static
+../Core/Src/freertos.c:188:6:ctrl_courant	24	static
+../Core/Src/freertos.c:222:6:ctrl_position	24	static
+../Core/Src/freertos.c:262:6:test_task	64	static

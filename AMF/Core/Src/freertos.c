@@ -57,14 +57,15 @@
 
 SemaphoreHandle_t semaphore_courant;
 SemaphoreHandle_t semaphore_position;
-uint32_t adc_raw = 0;
+uint16_t adc_raw[2] = {0};
+
 volatile uint16_t consigne_position = 65; // Hauteur du masse avec fil eloigné
 volatile uint16_t position = 65;
 static float consigne_puissance = 0;
 volatile float courant = 0;
 volatile float puissance = 0;
 volatile float duty = 0;
-volatile float tension_fil = 0;
+volatile float tension_fil = VCC;
 VL53L0X_Dev_t vl53l0x_dev; 							// Handle du vl53l0x
 VL53L0X_Error status;								// Status d'execution des fonctions
 VL53L0X_RangingMeasurementData_t RangingData; 		// Variable de stockage de la mesure
@@ -115,6 +116,11 @@ void vApplicationStackOverflowHook(xTaskHandle xTask, signed char *pcTaskName)
 	taskDISABLE_INTERRUPTS();
 	HAL_TIM_Base_Stop_IT(&htim2);
 	HAL_TIM_Base_Stop_IT(&htim5);
+	HAL_TIM_PWM_Start(&htim3, TIM_CHANNEL_1);
+	char cadena[64] = {0};
+	int n = 0;
+	n = snprintf(cadena, sizeof(cadena), "\r\n%s stackoverflow\r\n", pcTaskName);
+	HAL_UART_Transmit(&huart2, (uint8_t *)cadena, n, 100);
 	while (1) {
 
 	}
@@ -200,8 +206,8 @@ void ctrl_courant(void *argument)
 
     set_pwm_duty(duty);
 
-    puissance = courant * consigne_tension;
-    tension_fil = consigne_tension;
+    // P = V * I * duty, car la tension va etre soit Vcc soit 0V parce on fait PWM duty = CCR / ARR
+    puissance = courant * tension_fil * (float)__HAL_TIM_GET_COMPARE(&htim3, TIM_CHANNEL_1)/(float)__HAL_TIM_GET_AUTORELOAD(&htim3);
   }
   /* USER CODE END ctrl_courant */
 }
@@ -233,11 +239,15 @@ void ctrl_position(void *argument)
     position_raw = VL53L0X_LeerDistanciaMM(&vl53l0x_dev, &RangingData, &status);
 
     // Filtrage IIR
-    position = iir(position_raw);
+    if (position_raw != 0) {
+		position = iir(position_raw);
 
-    int16_t erreur = consigne_position - position;
+		int16_t erreur = consigne_position - position;
 
-    consigne_puissance = pid_position(erreur);
+		consigne_puissance = pid_position(erreur);
+    } else {
+    	HAL_UART_Transmit(&huart2, (uint8_t *)"\r\nERROR\r\n", 9, 100);
+    }
   }
   /* USER CODE END ctrl_position */
 }
@@ -256,9 +266,8 @@ void test_task(void *argument)
 	int n = 0;
   /* Infinite loop */
   while (1) {
-    vTaskDelay(portMAX_DELAY);
-    //HAL_GPIO_TogglePin(LED_GPIO_Port, LED_Pin);
-    n = snprintf(cadena, sizeof(cadena), "P = %u\n", VL53L0X_LeerDistanciaMM(&vl53l0x_dev, &RangingData, &status));
+    vTaskDelay(osWaitForever);
+    n = snprintf(cadena, sizeof(cadena), "\r\nH* = %u\r\nH = %u\r\n", consigne_position, position);
     HAL_UART_Transmit(&huart2, (uint8_t *)cadena, n, 100);
   }
   /* USER CODE END test_task */

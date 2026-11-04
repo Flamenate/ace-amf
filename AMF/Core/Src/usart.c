@@ -170,10 +170,10 @@ void HAL_UARTEx_RxEventCallback(UART_HandleTypeDef *huart, uint16_t Size) {
 				consigne_position = strtoul(&RX_BUF[2], &end, 10);
 
 				// Saturation de la consigne pour les limits de deplacement de la masse
-				if (consigne_position > 165) {
-					consigne_position = 165;
-				} else if (consigne_position < 65) {
-					consigne_position = 65;
+				if (consigne_position > 155) {
+					consigne_position = 155;
+				} else if (consigne_position < 60) {
+					consigne_position = 60;
 				}
 
 				// ECHO

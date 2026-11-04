@@ -8,14 +8,13 @@ static float pid_i = I_pos;
 static float alpha = IIR_ALPHA;
 
 void HAL_ADC_ConvCpltCallback(ADC_HandleTypeDef *hadc) {
-	//HAL_GPIO_TogglePin(LED_GPIO_Port, LED_Pin);
-
 	// Convertion lecture ADC a courant en ampere
-	// Pour l'instant j'ai fait l'assumision que pour 1.5A (I_MAX) -> 4095 et 0A -> 0
+	// adc_raw[0] contient la conversion de la sortie du ampli pour mesurer la courant
+	// adc_raw[1] contient la conversion de la tension d'alimentation du fil
+	courant = I_MAX * ((float)adc_raw[0] / ADC_I_MAX);
+	tension_fil = VCC * ((float)adc_raw[1] / ADC_V_MAX);
 
-	courant = I_MAX * ((float)adc_raw / ADC_MAX);
-
-	HAL_ADC_Start_DMA(&hadc1, &adc_raw, 1);
+	HAL_ADC_Start_DMA(&hadc1, (uint32_t *)adc_raw, 2);
 	__HAL_DMA_DISABLE_IT(hadc1.DMA_Handle, DMA_IT_HT);
 
 	// POUR TESTING VITESSE DU SEMAPHORE

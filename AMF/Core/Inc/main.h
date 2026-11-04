@@ -67,13 +67,14 @@ void Error_Handler(void);
 
 /* USER CODE BEGIN Private defines */
 
-extern uint32_t adc_raw;
+extern uint16_t adc_raw[2];
 extern SemaphoreHandle_t semaphore_courant;
 extern SemaphoreHandle_t semaphore_position;
 extern volatile float courant;
 extern volatile float puissance;
 extern volatile uint16_t position;
 extern volatile uint16_t consigne_position;
+extern volatile float tension_fil;
 
 
 /* USER CODE END Private defines */
