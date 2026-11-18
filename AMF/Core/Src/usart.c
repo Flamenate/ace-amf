@@ -167,22 +167,22 @@ void HAL_UARTEx_RxEventCallback(UART_HandleTypeDef *huart, uint16_t Size) {
 			// Consigne hauteur
 			case 'H':
 			case 'h':
-				consigne_position = strtoul(&RX_BUF[2], &end, 10);
+				consigne_position = strtof(&RX_BUF[2], &end);
 
 				// Saturation de la consigne pour les limits de deplacement de la masse
-				if (consigne_position > 155) {
-					consigne_position = 155;
-				} else if (consigne_position < 60) {
-					consigne_position = 60;
+				if (consigne_position > 155.0f) {
+					consigne_position = 155.0f;
+				} else if (consigne_position < 60.0f) {
+					consigne_position = 60.0f;
 				}
 
 				// ECHO
-				char msg[16] = {0};
-				uint8_t n = 0;
-				n = snprintf(msg, sizeof(msg), "Cons = %u\n", consigne_position);
+				//char msg[32] = {0};
+				//uint8_t n = 0;
+				//n = snprintf(msg, sizeof(msg), "Cons = %.4f\n", consigne_position);
 
 				// Echo
-				HAL_UART_Transmit(&huart2, (uint8_t *)msg, n, 100);
+				//HAL_UART_Transmit(&huart2, (uint8_t *)msg, n, 100);
 				break;
 
 			// Demarrer boucle de controle

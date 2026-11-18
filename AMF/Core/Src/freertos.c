@@ -75,14 +75,14 @@ VL53L0X_RangingMeasurementData_t RangingData; 		// Variable de stockage de la me
 osThreadId_t boucle_courantHandle;
 const osThreadAttr_t boucle_courant_attributes = {
   .name = "boucle_courant",
-  .stack_size = 1024 * 4,
+  .stack_size = 1200 * 4,
   .priority = (osPriority_t) osPriorityNormal,
 };
 /* Definitions for boucle_position */
 osThreadId_t boucle_positionHandle;
 const osThreadAttr_t boucle_position_attributes = {
   .name = "boucle_position",
-  .stack_size = 1024 * 4,
+  .stack_size = 1200 * 4,
   .priority = (osPriority_t) osPriorityAboveNormal,
 };
 /* Definitions for test */
@@ -223,12 +223,16 @@ void ctrl_position(void *argument)
 {
   /* USER CODE BEGIN ctrl_position */
 	VL53L0X_config(&vl53l0x_dev, &hi2c1, &status);
+	char cadena[16] = {0};
+	int n = 0;
 
 	if (status != VL53L0X_ERROR_NONE) {
-		HAL_UART_Transmit(&huart2, (uint8_t*)"Error config\r\n", 14, 1000);
+		n = snprintf(cadena, sizeof(cadena), "\r\n%d\r\n", status);
+		HAL_UART_Transmit(&huart2, (uint8_t*)cadena, n, 1000);
+		vTaskDelay(portMAX_DELAY);
 	}
 
-	float position_raw = 65;
+	uint16_t position_raw = 65;
 
   /* Infinite loop */
   while (1) {
@@ -239,14 +243,16 @@ void ctrl_position(void *argument)
     position_raw = VL53L0X_LeerDistanciaMM(&vl53l0x_dev, &RangingData, &status);
 
     // Filtrage IIR
-    if (position_raw != 0) {
-		position = iir(position_raw);
+    if (status == 0) {
+		position = iir((uint16_t)position_raw);
 
-		int16_t erreur = consigne_position - position;
+		float erreur = consigne_position - position;
 
 		consigne_puissance = pid_position(erreur);
     } else {
-    	HAL_UART_Transmit(&huart2, (uint8_t *)"\r\nERROR\r\n", 9, 100);
+    	n = snprintf(cadena, sizeof(cadena), "\r\n%d\r\n", status);
+		HAL_UART_Transmit(&huart2, (uint8_t*)cadena, n, 1000);
+		vTaskDelay(portMAX_DELAY);
     }
   }
   /* USER CODE END ctrl_position */
@@ -262,13 +268,11 @@ void ctrl_position(void *argument)
 void test_task(void *argument)
 {
   /* USER CODE BEGIN test_task */
-	char cadena[32] = {0};
-	int n = 0;
   /* Infinite loop */
   while (1) {
     vTaskDelay(osWaitForever);
-    n = snprintf(cadena, sizeof(cadena), "\r\nH* = %u\r\nH = %u\r\n", consigne_position, position);
-    HAL_UART_Transmit(&huart2, (uint8_t *)cadena, n, 100);
+    //n = snprintf(cadena, sizeof(cadena), "\r\n%s\r\n", messi);
+    //HAL_UART_Transmit(&huart2, (uint8_t *)messi, 2, 100);
   }
   /* USER CODE END test_task */
 }

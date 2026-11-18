@@ -59,7 +59,7 @@ uint16_t VL53L0X_LeerDistanciaMM(VL53L0X_Dev_t *hvl53l0x, VL53L0X_RangingMeasure
     return 0; // Verifier RangingData.RangeStatus pour obtenir l'erreur precis
 }
 
-float pid_position(int16_t erreur) {
+float pid_position(float erreur) {
 	static int16_t prev_erreur = 0;
 	static float integrale = 0;
 
@@ -98,11 +98,11 @@ float pid_position(int16_t erreur) {
 	return consigne_puisance;
 }
 
-float iir(float x) {
+uint16_t iir(float x) {
 	// yn = yn-1 + alpha * (xn - yn-1)  yn-1 est la dernier sortie du filtre -> position
 	float y = position + alpha * (x - position);
 
-	return y;
+	return (uint16_t)y;
 }
 
 void set_pwm_duty(float duty) {

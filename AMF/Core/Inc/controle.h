@@ -20,8 +20,8 @@
 
 void VL53L0X_config(VL53L0X_Dev_t *hvl53l0x, I2C_HandleTypeDef *hi2c, VL53L0X_Error *status);
 uint16_t VL53L0X_LeerDistanciaMM(VL53L0X_Dev_t *hvl53l0x, VL53L0X_RangingMeasurementData_t *RangingData, VL53L0X_Error *status);
-float pid_position(int16_t erreur);
-float iir(float x);
+float pid_position(float erreur);
+uint16_t iir(float x);
 void set_pwm_duty(float duty);
 void pid_set_p(float P);
 void pid_set_i(float I);

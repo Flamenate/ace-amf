@@ -2,4 +2,4 @@
 ../Core/Src/freertos.c:135:6:MX_FREERTOS_Init	1
 ../Core/Src/freertos.c:188:6:ctrl_courant	1
 ../Core/Src/freertos.c:222:6:ctrl_position	3
-../Core/Src/freertos.c:262:6:test_task	1
+../Core/Src/freertos.c:268:6:test_task	1
