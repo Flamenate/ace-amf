@@ -2,10 +2,26 @@
 #include "main.h"
 #include "tim.h"
 #include "adc.h"
+#include "i2c.h"
+#include "gpio.h"
 
 static float pid_p = P_pos;
 static float pid_i = I_pos;
 static float alpha = IIR_ALPHA;
+
+#define VL53L0X_I2C_ADDR_8BIT        0x52U                          /* 0x29 << 1 */
+#define VL53L0X_TIMING_BUDGET_US     20000UL                        /* mínimo de la API */
+#define VL53L0X_SIGMA_LIMIT_FP       ((FixPoint1616_t)(32 * 65536))   /* 32 mm   */
+#define VL53L0X_SIGNAL_LIMIT_FP      ((FixPoint1616_t)(0.25 * 65536)) /* 0.25 Mcps */
+
+#define VL53L0X_XSHUT_PORT   RESET_VL53_GPIO_Port
+#define VL53L0X_XSHUT_PIN    RESET_VL53_Pin
+
+#define VL53L0X_CHECK(call)                                  \
+    do {                                                     \
+    	status = (call);                                     \
+    	if (status != VL53L0X_ERROR_NONE) { return status; } \
+    } while (0)
 
 void HAL_ADC_ConvCpltCallback(ADC_HandleTypeDef *hadc) {
 	// Convertion lecture ADC a courant en ampere
@@ -27,38 +43,94 @@ void HAL_ADC_ConvCpltCallback(ADC_HandleTypeDef *hadc) {
 
 }
 
-void VL53L0X_config(VL53L0X_Dev_t *hvl53l0x, I2C_HandleTypeDef *hi2c, VL53L0X_Error *status) {
-    hvl53l0x->I2cHandle = hi2c;				// Handle i2c pour communiquer avec senseur
-    hvl53l0x->I2cDevAddr = 0x52;         	// Direction i2c par default (0x29 << 1)
-    uint8_t vhv = 0;
-    uint8_t phase = 0;
+/**
+ * @brief Initialisation de senseur en mode continous back-to-back avec timing budget de 20 ms.
+ * @param  dev  Puntero al dispositivo (la capa de plataforma debe poder acceder al I2C).
+ * @retval VL53L0X_ERROR_NONE si todo fue bien.
+ *
+ * Tras llamar a esta función hay que lanzar VL53L0X_StartMeasurement(dev).
+ */
+VL53L0X_Error VL53L0X_Init(VL53L0X_Dev_t *dev)
+{
+    VL53L0X_Error status;
+    uint32_t refSpadCount;
+    uint8_t  isApertureSpads;
+    uint8_t  vhvSettings;
+    uint8_t  phaseCal;
 
-    // Reset du senseur
-    HAL_GPIO_WritePin(RESET_VL53_GPIO_Port, RESET_VL53_Pin, GPIO_PIN_RESET);
-    HAL_Delay(10);
-    HAL_GPIO_WritePin(RESET_VL53_GPIO_Port, RESET_VL53_Pin, GPIO_PIN_SET);
-    HAL_Delay(10);
+    dev->I2cHandle = &hi2c1;
+    dev->I2cDevAddr      = VL53L0X_I2C_ADDR_8BIT;
+    dev->comms_type      = 1;      /* 1 = I2C */
+    dev->comms_speed_khz = 400;
 
-    *status = VL53L0X_DataInit(hvl53l0x);
-    *status = VL53L0X_StaticInit(hvl53l0x);
-    *status = VL53L0X_PerformRefCalibration(hvl53l0x, &vhv, &phase);
+    /* Reset hardware: XSHUT a 0, y luego a 1 y esperar el arranque del sensor */
+    HAL_GPIO_WritePin(VL53L0X_XSHUT_PORT, VL53L0X_XSHUT_PIN, GPIO_PIN_RESET);
+    HAL_Delay(2);
+    HAL_GPIO_WritePin(VL53L0X_XSHUT_PORT, VL53L0X_XSHUT_PIN, GPIO_PIN_SET);
+    HAL_Delay(5);
 
-    *status = VL53L0X_SetDeviceMode(hvl53l0x, VL53L0X_DEVICEMODE_CONTINUOUS_RANGING);
-    *status = VL53L0X_SetMeasurementTimingBudgetMicroSeconds(hvl53l0x, 10000);
-    *status = VL53L0X_StartMeasurement(hvl53l0x);
+    /* --- Inicialización básica de la API --- */
+    VL53L0X_CHECK(VL53L0X_DataInit(dev));
+    VL53L0X_CHECK(VL53L0X_StaticInit(dev));
+
+    /* --- Calibraciones (solo en el arranque, no afectan a la tasa en régimen) --- */
+    VL53L0X_CHECK(VL53L0X_PerformRefCalibration(dev, &vhvSettings, &phaseCal));
+    VL53L0X_CHECK(VL53L0X_PerformRefSpadManagement(dev, &refSpadCount, &isApertureSpads));
+
+    /* --- Modo continuo back-to-back: una medida detrás de otra, sin pausa --- */
+    VL53L0X_CHECK(VL53L0X_SetDeviceMode(dev, VL53L0X_DEVICEMODE_CONTINUOUS_RANGING));
+
+    /* --- Perfil alta velocidad: límites relajados + timing budget mínimo --- */
+    VL53L0X_CHECK(VL53L0X_SetLimitCheckEnable(dev,
+                  VL53L0X_CHECKENABLE_SIGMA_FINAL_RANGE, 1));
+    VL53L0X_CHECK(VL53L0X_SetLimitCheckEnable(dev,
+                  VL53L0X_CHECKENABLE_SIGNAL_RATE_FINAL_RANGE, 1));
+    VL53L0X_CHECK(VL53L0X_SetLimitCheckValue(dev,
+                  VL53L0X_CHECKENABLE_SIGNAL_RATE_FINAL_RANGE, VL53L0X_SIGNAL_LIMIT_FP));
+    VL53L0X_CHECK(VL53L0X_SetLimitCheckValue(dev,
+                  VL53L0X_CHECKENABLE_SIGMA_FINAL_RANGE, VL53L0X_SIGMA_LIMIT_FP));
+    VL53L0X_CHECK(VL53L0X_SetMeasurementTimingBudgetMicroSeconds(dev, VL53L0X_TIMING_BUDGET_US));
+
+    /* Periodos VCSEL: se dejan los de defecto (14 / 10 PCLK), los más rápidos.
+       Los de "long range" (18 / 14) alargan cada medida. */
+
+    /* --- GPIO1 como "nueva medida disponible" (activo en bajo) ---
+       Sirve tanto para EXTI como para polling: con esto VL53L0X_GetMeasurementDataReady()
+       solo necesita una lectura I2C. */
+    VL53L0X_CHECK(VL53L0X_SetGpioConfig(dev, 0,
+                  VL53L0X_DEVICEMODE_CONTINUOUS_RANGING,
+                  VL53L0X_GPIOFUNCTIONALITY_NEW_MEASURE_READY,
+                  VL53L0X_INTERRUPTPOLARITY_LOW));
+
+    VL53L0X_CHECK(VL53L0X_ClearInterruptMask(dev,
+                  VL53L0X_REG_SYSTEM_INTERRUPT_GPIO_NEW_SAMPLE_READY));
+
+    return VL53L0X_ERROR_NONE;
 }
+/*
+vl53_status_t vl53l0x_read(uint16_t *dist_mm)
+{
+    VL53L0X_RangingMeasurementData_t data;
+    uint8_t ready = 0;
 
-uint16_t VL53L0X_LeerDistanciaMM(VL53L0X_Dev_t *hvl53l0x, VL53L0X_RangingMeasurementData_t *RangingData, VL53L0X_Error *status) {
-    //*status = VL53L0X_PerformSingleRangingMeasurement(hvl53l0x, RangingData);
-	*status = VL53L0X_GetRangingMeasurementData(hvl53l0x, RangingData);
+    if (VL53L0X_GetMeasurementDataReady(pDev, &ready) != VL53L0X_ERROR_NONE)
+        return VL53_ERROR;
+    if (!ready)
+        return VL53_NOT_READY;
 
-    if (RangingData->RangeStatus == 0) {
-    	VL53L0X_ClearInterruptMask(hvl53l0x, 0);
-        return RangingData->RangeMilliMeter - VL53L0X_OFFSET; // Mesure valide, on reste l'offset manuellement. On a pas les materiaux pour calibrer le senseur
-    }
-    return 0; // Verifier RangingData.RangeStatus pour obtenir l'erreur precis
+    if (VL53L0X_GetRangingMeasurementData(pDev, &data) != VL53L0X_ERROR_NONE)
+        return VL53_ERROR;
+
+
+    VL53L0X_ClearInterruptMask(pDev, VL53L0X_REG_SYSTEM_INTERRUPT_GPIO_NEW_SAMPLE_READY);
+
+    if (data.RangeStatus != 0)
+        return VL53_INVALID;
+
+    *dist_mm = data.RangeMilliMeter;
+    return VL53_OK;
 }
-
+*/
 float pid_position(float erreur) {
 	static int16_t prev_erreur = 0;
 	static float integrale = 0;

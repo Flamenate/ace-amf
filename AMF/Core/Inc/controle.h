@@ -3,7 +3,7 @@
 
 #include "vl53l0x_api.h"
 
-#define VL53L0X_OFFSET 	65 	// [mm]
+#define VL53L0X_OFFSET 	33 	// [mm]
 #define P_pos			1.0f
 #define I_pos			2.0f
 #define P_cur			1.0f
@@ -18,13 +18,15 @@
 #define ADC_V_MAX		3537.0f // ADC_V_MAX = VCC * 4095 / 3.3
 #define IIR_ALPHA		0.3f
 
-void VL53L0X_config(VL53L0X_Dev_t *hvl53l0x, I2C_HandleTypeDef *hi2c, VL53L0X_Error *status);
-uint16_t VL53L0X_LeerDistanciaMM(VL53L0X_Dev_t *hvl53l0x, VL53L0X_RangingMeasurementData_t *RangingData, VL53L0X_Error *status);
+VL53L0X_Error VL53L0X_Init(VL53L0X_Dev_t *dev);
+//vl53_status_t vl53l0x_read(uint16_t *dist_mm);
 float pid_position(float erreur);
 uint16_t iir(float x);
 void set_pwm_duty(float duty);
 void pid_set_p(float P);
 void pid_set_i(float I);
 void iir_set_alpha(float new_alpha);
+
+extern VL53L0X_Error status;
 
 #endif /* INC_CONTROLE_H_ */

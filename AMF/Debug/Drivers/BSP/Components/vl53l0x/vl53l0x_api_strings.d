@@ -5,9 +5,9 @@ Drivers/BSP/Components/vl53l0x/vl53l0x_api_strings.o: \
  ../Drivers/BSP/Components/vl53l0x/vl53l0x_def.h \
  ../Drivers/BSP/Components/vl53l0x/vl53l0x_device.h \
  ../Drivers/BSP/Components/vl53l0x/vl53l0x_types.h \
- /home/juli/Documents/st/ENIB/AMF/Drivers/BSP/NUCLEO-F411RE/vl53l0x_platform.h \
- /home/juli/Documents/st/ENIB/AMF/Drivers/BSP/Components/vl53l0x/vl53l0x_def.h \
- /home/juli/Documents/st/ENIB/AMF/Drivers/BSP/Components/vl53l0x/vl53l0x_platform_log.h \
+ /home/juli/Documents/st/ENIB/ACE/AMF/Drivers/BSP/NUCLEO-F411RE/vl53l0x_platform.h \
+ /home/juli/Documents/st/ENIB/ACE/AMF/Drivers/BSP/Components/vl53l0x/vl53l0x_def.h \
+ /home/juli/Documents/st/ENIB/ACE/AMF/Drivers/BSP/Components/vl53l0x/vl53l0x_platform_log.h \
  ../Core/Inc/stm32xxx_hal.h ../Core/Inc/mxconstants.h \
  ../Drivers/STM32F4xx_HAL_Driver/Inc/stm32f4xx_hal.h \
  ../Core/Inc/stm32f4xx_hal_conf.h \
@@ -48,9 +48,9 @@ Drivers/BSP/Components/vl53l0x/vl53l0x_api_strings.o: \
 ../Drivers/BSP/Components/vl53l0x/vl53l0x_def.h:
 ../Drivers/BSP/Components/vl53l0x/vl53l0x_device.h:
 ../Drivers/BSP/Components/vl53l0x/vl53l0x_types.h:
-/home/juli/Documents/st/ENIB/AMF/Drivers/BSP/NUCLEO-F411RE/vl53l0x_platform.h:
-/home/juli/Documents/st/ENIB/AMF/Drivers/BSP/Components/vl53l0x/vl53l0x_def.h:
-/home/juli/Documents/st/ENIB/AMF/Drivers/BSP/Components/vl53l0x/vl53l0x_platform_log.h:
+/home/juli/Documents/st/ENIB/ACE/AMF/Drivers/BSP/NUCLEO-F411RE/vl53l0x_platform.h:
+/home/juli/Documents/st/ENIB/ACE/AMF/Drivers/BSP/Components/vl53l0x/vl53l0x_def.h:
+/home/juli/Documents/st/ENIB/ACE/AMF/Drivers/BSP/Components/vl53l0x/vl53l0x_platform_log.h:
 ../Core/Inc/stm32xxx_hal.h:
 ../Core/Inc/mxconstants.h:
 ../Drivers/STM32F4xx_HAL_Driver/Inc/stm32f4xx_hal.h:

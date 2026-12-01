@@ -1,12 +1,12 @@
 Core/Src/controle.o: ../Core/Src/controle.c ../Core/Inc/controle.h \
- /home/juli/Documents/st/ENIB/AMF/Drivers/BSP/Components/vl53l0x/vl53l0x_api.h \
- /home/juli/Documents/st/ENIB/AMF/Drivers/BSP/Components/vl53l0x/vl53l0x_api_strings.h \
- /home/juli/Documents/st/ENIB/AMF/Drivers/BSP/Components/vl53l0x/vl53l0x_def.h \
- /home/juli/Documents/st/ENIB/AMF/Drivers/BSP/Components/vl53l0x/vl53l0x_device.h \
- /home/juli/Documents/st/ENIB/AMF/Drivers/BSP/Components/vl53l0x/vl53l0x_types.h \
- /home/juli/Documents/st/ENIB/AMF/Drivers/BSP/NUCLEO-F411RE/vl53l0x_platform.h \
- /home/juli/Documents/st/ENIB/AMF/Drivers/BSP/Components/vl53l0x/vl53l0x_def.h \
- /home/juli/Documents/st/ENIB/AMF/Drivers/BSP/Components/vl53l0x/vl53l0x_platform_log.h \
+ /home/juli/Documents/st/ENIB/ACE/AMF/Drivers/BSP/Components/vl53l0x/vl53l0x_api.h \
+ /home/juli/Documents/st/ENIB/ACE/AMF/Drivers/BSP/Components/vl53l0x/vl53l0x_api_strings.h \
+ /home/juli/Documents/st/ENIB/ACE/AMF/Drivers/BSP/Components/vl53l0x/vl53l0x_def.h \
+ /home/juli/Documents/st/ENIB/ACE/AMF/Drivers/BSP/Components/vl53l0x/vl53l0x_device.h \
+ /home/juli/Documents/st/ENIB/ACE/AMF/Drivers/BSP/Components/vl53l0x/vl53l0x_types.h \
+ /home/juli/Documents/st/ENIB/ACE/AMF/Drivers/BSP/NUCLEO-F411RE/vl53l0x_platform.h \
+ /home/juli/Documents/st/ENIB/ACE/AMF/Drivers/BSP/Components/vl53l0x/vl53l0x_def.h \
+ /home/juli/Documents/st/ENIB/ACE/AMF/Drivers/BSP/Components/vl53l0x/vl53l0x_platform_log.h \
  ../Core/Inc/stm32xxx_hal.h ../Core/Inc/mxconstants.h \
  ../Drivers/STM32F4xx_HAL_Driver/Inc/stm32f4xx_hal.h \
  ../Core/Inc/stm32f4xx_hal_conf.h \
@@ -53,16 +53,17 @@ Core/Src/controle.o: ../Core/Src/controle.c ../Core/Inc/controle.h \
  ../Middlewares/Third_Party/FreeRTOS/Source/include/queue.h \
  ../Middlewares/Third_Party/FreeRTOS/Source/include/task.h \
  ../Middlewares/Third_Party/FreeRTOS/Source/include/list.h \
- ../Core/Inc/tim.h ../Core/Inc/main.h ../Core/Inc/adc.h
+ ../Core/Inc/tim.h ../Core/Inc/main.h ../Core/Inc/adc.h ../Core/Inc/i2c.h \
+ ../Core/Inc/gpio.h
 ../Core/Inc/controle.h:
-/home/juli/Documents/st/ENIB/AMF/Drivers/BSP/Components/vl53l0x/vl53l0x_api.h:
-/home/juli/Documents/st/ENIB/AMF/Drivers/BSP/Components/vl53l0x/vl53l0x_api_strings.h:
-/home/juli/Documents/st/ENIB/AMF/Drivers/BSP/Components/vl53l0x/vl53l0x_def.h:
-/home/juli/Documents/st/ENIB/AMF/Drivers/BSP/Components/vl53l0x/vl53l0x_device.h:
-/home/juli/Documents/st/ENIB/AMF/Drivers/BSP/Components/vl53l0x/vl53l0x_types.h:
-/home/juli/Documents/st/ENIB/AMF/Drivers/BSP/NUCLEO-F411RE/vl53l0x_platform.h:
-/home/juli/Documents/st/ENIB/AMF/Drivers/BSP/Components/vl53l0x/vl53l0x_def.h:
-/home/juli/Documents/st/ENIB/AMF/Drivers/BSP/Components/vl53l0x/vl53l0x_platform_log.h:
+/home/juli/Documents/st/ENIB/ACE/AMF/Drivers/BSP/Components/vl53l0x/vl53l0x_api.h:
+/home/juli/Documents/st/ENIB/ACE/AMF/Drivers/BSP/Components/vl53l0x/vl53l0x_api_strings.h:
+/home/juli/Documents/st/ENIB/ACE/AMF/Drivers/BSP/Components/vl53l0x/vl53l0x_def.h:
+/home/juli/Documents/st/ENIB/ACE/AMF/Drivers/BSP/Components/vl53l0x/vl53l0x_device.h:
+/home/juli/Documents/st/ENIB/ACE/AMF/Drivers/BSP/Components/vl53l0x/vl53l0x_types.h:
+/home/juli/Documents/st/ENIB/ACE/AMF/Drivers/BSP/NUCLEO-F411RE/vl53l0x_platform.h:
+/home/juli/Documents/st/ENIB/ACE/AMF/Drivers/BSP/Components/vl53l0x/vl53l0x_def.h:
+/home/juli/Documents/st/ENIB/ACE/AMF/Drivers/BSP/Components/vl53l0x/vl53l0x_platform_log.h:
 ../Core/Inc/stm32xxx_hal.h:
 ../Core/Inc/mxconstants.h:
 ../Drivers/STM32F4xx_HAL_Driver/Inc/stm32f4xx_hal.h:
@@ -113,3 +114,5 @@ Core/Src/controle.o: ../Core/Src/controle.c ../Core/Inc/controle.h \
 ../Core/Inc/tim.h:
 ../Core/Inc/main.h:
 ../Core/Inc/adc.h:
+../Core/Inc/i2c.h:
+../Core/Inc/gpio.h:
