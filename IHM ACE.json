@@ -21,8 +21,7 @@
                 "271135768aa618b7"
             ],
             [
-                "d09f5f0784e724ab",
-                "b9ac4368e01a842c"
+                "d09f5f0784e724ab"
             ]
         ]
     },
@@ -32,8 +31,8 @@
         "z": "290a824f3a4c06df",
         "name": "Out",
         "probeconfig": "68da3817de4a7554",
-        "x": 930,
-        "y": 600,
+        "x": 990,
+        "y": 580,
         "wires": []
     },
     {
@@ -67,8 +66,8 @@
         "enablePointerup": false,
         "pointerupPayload": "",
         "pointerupPayloadType": "str",
-        "x": 210,
-        "y": 460,
+        "x": 290,
+        "y": 500,
         "wires": [
             [
                 "0f02aec906f194b7"
@@ -106,8 +105,8 @@
         "enablePointerup": false,
         "pointerupPayload": "",
         "pointerupPayloadType": "str",
-        "x": 210,
-        "y": 540,
+        "x": 280,
+        "y": 560,
         "wires": [
             [
                 "0f02aec906f194b7"
@@ -131,8 +130,8 @@
         "topicType": "str",
         "thumbLabel": "true",
         "showTicks": "false",
-        "min": "50",
-        "max": "200",
+        "min": "65",
+        "max": "145",
         "step": 1,
         "className": "",
         "iconPrepend": "",
@@ -141,7 +140,7 @@
         "colorTrack": "",
         "colorThumb": "",
         "showTextField": false,
-        "x": 160,
+        "x": 330,
         "y": 640,
         "wires": [
             [
@@ -169,72 +168,9 @@
         "className": "",
         "value": "payload.status",
         "valueType": "msg",
-        "x": 210,
-        "y": 100,
+        "x": 270,
+        "y": 120,
         "wires": []
-    },
-    {
-        "id": "d245a6660bd0808b",
-        "type": "ui-chart",
-        "z": "290a824f3a4c06df",
-        "d": true,
-        "group": "11ba5e3dfe6326f4",
-        "name": "Temperature Ressort (??)",
-        "label": "Temperature Ressort AMF",
-        "order": 6,
-        "chartType": "line",
-        "category": "topic",
-        "categoryType": "msg",
-        "xAxisLabel": "Temps",
-        "xAxisProperty": "",
-        "xAxisPropertyType": "timestamp",
-        "xAxisType": "time",
-        "xAxisFormat": "",
-        "xAxisFormatType": "auto",
-        "xmin": "",
-        "xmax": "",
-        "yAxisLabel": "Temperature",
-        "yAxisProperty": "payload",
-        "yAxisPropertyType": "msg",
-        "ymin": "",
-        "ymax": "",
-        "bins": 10,
-        "action": "append",
-        "stackSeries": false,
-        "pointShape": "circle",
-        "pointRadius": 4,
-        "showLegend": true,
-        "removeOlder": 1,
-        "removeOlderUnit": "60",
-        "removeOlderPoints": "",
-        "colors": [
-            "#0095ff",
-            "#ff0000",
-            "#ff7f0e",
-            "#2ca02c",
-            "#a347e1",
-            "#d62728",
-            "#ff9896",
-            "#9467bd",
-            "#c5b0d5"
-        ],
-        "textColor": [
-            "#666666"
-        ],
-        "textColorDefault": true,
-        "gridColor": [
-            "#e5e5e5"
-        ],
-        "gridColorDefault": true,
-        "width": 6,
-        "height": 8,
-        "className": "",
-        "interpolation": "smooth",
-        "x": 530,
-        "y": 40,
-        "wires": [
-            []
-        ]
     },
     {
         "id": "f81e46d74d6af12d",
@@ -242,8 +178,8 @@
         "z": "290a824f3a4c06df",
         "group": "11ba5e3dfe6326f4",
         "name": "Courant",
-        "label": "Courant (Intensité)",
-        "order": 9,
+        "label": "Courant",
+        "order": 4,
         "chartType": "line",
         "category": "topic",
         "categoryType": "msg",
@@ -259,15 +195,15 @@
         "yAxisProperty": "payload",
         "yAxisPropertyType": "msg",
         "ymin": "0",
-        "ymax": "1.5",
+        "ymax": "2",
         "bins": 10,
         "action": "append",
         "stackSeries": false,
         "pointShape": "circle",
         "pointRadius": 4,
         "showLegend": true,
-        "removeOlder": 1,
-        "removeOlderUnit": "60",
+        "removeOlder": "5",
+        "removeOlderUnit": "1",
         "removeOlderPoints": "",
         "colors": [
             "#0095ff",
@@ -289,7 +225,7 @@
         ],
         "gridColorDefault": true,
         "width": 6,
-        "height": 8,
+        "height": "4",
         "className": "",
         "interpolation": "smooth",
         "x": 740,
@@ -303,8 +239,8 @@
         "type": "ui-gauge",
         "z": "290a824f3a4c06df",
         "name": "Position Actuelle",
-        "group": "11ba5e3dfe6326f4",
-        "order": 4,
+        "group": "0179946a8e94b94a",
+        "order": 7,
         "value": "payload",
         "valueType": "msg",
         "width": 3,
@@ -314,7 +250,7 @@
         "title": "Position Actuelle",
         "alwaysShowTitle": false,
         "floatingTitlePosition": "top-left",
-        "units": "cm",
+        "units": "mm",
         "icon": "",
         "prefix": "",
         "suffix": "",
@@ -338,16 +274,16 @@
                 "textType": "label"
             }
         ],
-        "min": "50",
-        "max": "200",
+        "min": "65",
+        "max": "145",
         "sizeThickness": 16,
         "sizeGap": 4,
         "sizeKeyThickness": 8,
         "styleRounded": true,
         "styleGlow": false,
         "className": "",
-        "x": 760,
-        "y": 160,
+        "x": 770,
+        "y": 140,
         "wires": [
             []
         ]
@@ -356,16 +292,16 @@
         "id": "dec99c05c4aa70c7",
         "type": "ui-progress",
         "z": "290a824f3a4c06df",
-        "group": "11ba5e3dfe6326f4",
+        "group": "0179946a8e94b94a",
         "name": "PWM",
         "label": "PWM",
-        "order": 5,
+        "order": 8,
         "width": 0,
         "height": 0,
         "color": "",
         "className": "",
         "x": 730,
-        "y": 200,
+        "y": 220,
         "wires": []
     },
     {
@@ -385,8 +321,8 @@
         "font": "",
         "fontSize": 16,
         "color": "#000000",
-        "x": 110,
-        "y": 320,
+        "x": 250,
+        "y": 260,
         "wires": []
     },
     {
@@ -404,7 +340,7 @@
         "frequencyType": "0",
         "snapshotheader": "",
         "mode": "direct",
-        "lastImportedTime": 1791386628286,
+        "lastImportedTime": 1796727278801,
         "openStatus": false,
         "x": 620,
         "y": 560,
@@ -434,7 +370,8 @@
                 "245d2cf01db8cc77",
                 "db41f7653fd85d25",
                 "10a2de46446a29fe",
-                "f6b5324bd4b6d513"
+                "f6b5324bd4b6d513",
+                "59db947d546cc1f7"
             ],
             []
         ]
@@ -468,8 +405,8 @@
         "order": 5,
         "width": 0,
         "height": 0,
-        "x": 750,
-        "y": 420,
+        "x": 810,
+        "y": 520,
         "wires": [
             [
                 "fdda96f6cb54d7d6"
@@ -496,8 +433,8 @@
         "payloadType": "str",
         "topic": "start",
         "topicType": "str",
-        "x": 510,
-        "y": 420,
+        "x": 390,
+        "y": 400,
         "wires": [
             [
                 "0f02aec906f194b7"
@@ -524,8 +461,8 @@
         "payloadType": "str",
         "topic": "stop",
         "topicType": "str",
-        "x": 470,
-        "y": 460,
+        "x": 390,
+        "y": 440,
         "wires": [
             [
                 "0f02aec906f194b7"
@@ -537,7 +474,7 @@
         "type": "function",
         "z": "290a824f3a4c06df",
         "name": "write consigne_position",
-        "func": "msg.payload = {\n    variablelist: [\n        {\n            address: \"0x20000000\",\n            type: 3,\n            value: msg.payload.toString(),\n            name: \"consigne_position\",\n            checked: true,\n            validity: true,\n            $$hashkey: \"object: 340\"\n        }\n    ],\n    accesspoint: 0\n};\n\nmsg.topic = \"write\";\n\nreturn msg;",
+        "func": "msg.payload = {\n    variablelist: [\n        {\n            address: \"0x2000000c\",\n            type: 3,\n            value: msg.payload.toString(),\n            name: \"consigne_position\",\n            checked: true,\n            validity: true,\n            $$hashkey: \"object: 340\"\n        }\n    ],\n    accesspoint: 0\n};\n\nmsg.topic = \"write\";\n\nreturn msg;",
         "outputs": 1,
         "timeout": 0,
         "noerr": 0,
@@ -557,14 +494,14 @@
         "type": "function",
         "z": "290a824f3a4c06df",
         "name": "read last duty value",
-        "func": "if (msg.payload.variablename == \"duty\")\n    return { payload: msg.payload.variabledata.at(-1).y };",
+        "func": "if (msg.payload.variablename == \"duty\")\n    return { payload: msg.payload.variabledata.at(-1).y * 100};",
         "outputs": 1,
         "timeout": 0,
         "noerr": 0,
         "initialize": "",
         "finalize": "",
         "libs": [],
-        "x": 490,
+        "x": 500,
         "y": 220,
         "wires": [
             [
@@ -573,43 +510,18 @@
         ]
     },
     {
-        "id": "b9ac4368e01a842c",
-        "type": "ui-text",
-        "z": "290a824f3a4c06df",
-        "d": true,
-        "group": "11ba5e3dfe6326f4",
-        "order": 2,
-        "width": 0,
-        "height": 0,
-        "name": "Errors",
-        "label": "Errors",
-        "format": "{{msg.payload}}",
-        "layout": "col-center",
-        "style": true,
-        "font": "Lucida Sans Typewriter,Lucida Console,Monaco,monospace",
-        "fontSize": 16,
-        "color": "#c70000",
-        "wrapText": false,
-        "className": "",
-        "value": "payload",
-        "valueType": "msg",
-        "x": 230,
-        "y": 260,
-        "wires": []
-    },
-    {
         "id": "db41f7653fd85d25",
         "type": "function",
         "z": "290a824f3a4c06df",
         "name": "read last courant value",
-        "func": "if (msg.payload.variablename == \"courant\")\n    return { payload: msg.payload.variabledata.at(-1).y };",
+        "func": "if (msg.payload.variablename == \"courant\") {\n    return {\n        topic: \"Courant\",\n        payload: msg.payload.variabledata.at(-1).y\n    };\n}",
         "outputs": 1,
         "timeout": 0,
         "noerr": 0,
         "initialize": "",
         "finalize": "",
         "libs": [],
-        "x": 500,
+        "x": 510,
         "y": 260,
         "wires": [
             [
@@ -624,7 +536,7 @@
         "group": "11ba5e3dfe6326f4",
         "name": "Puissance",
         "label": "Puissance",
-        "order": 8,
+        "order": 2,
         "chartType": "line",
         "category": "topic",
         "categoryType": "msg",
@@ -647,8 +559,8 @@
         "pointShape": "circle",
         "pointRadius": 4,
         "showLegend": true,
-        "removeOlder": 1,
-        "removeOlderUnit": "3600",
+        "removeOlder": "5",
+        "removeOlderUnit": "1",
         "removeOlderPoints": "",
         "colors": [
             "#0095ff",
@@ -670,7 +582,7 @@
         ],
         "gridColorDefault": true,
         "width": 6,
-        "height": 8,
+        "height": "4",
         "className": "",
         "interpolation": "smooth",
         "x": 750,
@@ -684,14 +596,14 @@
         "type": "function",
         "z": "290a824f3a4c06df",
         "name": "read last puissance value",
-        "func": "if (msg.payload.variablename == \"courant\")\n    return { payload: msg.payload.variabledata.at(-1).y };",
+        "func": "if (msg.payload.variablename == \"puissance\") {\n    return {\n        topic: \"Puissance\",\n        payload: msg.payload.variabledata.at(-1).y\n    };\n}",
         "outputs": 1,
         "timeout": 0,
         "noerr": 0,
         "initialize": "",
         "finalize": "",
         "libs": [],
-        "x": 510,
+        "x": 520,
         "y": 300,
         "wires": [
             [
@@ -704,14 +616,14 @@
         "type": "function",
         "z": "290a824f3a4c06df",
         "name": "read last tension fil value",
-        "func": "if (msg.payload.variablename == \"tension_fil\")\n    return { payload: msg.payload.variabledata.at(-1).y };",
+        "func": "if (msg.payload.variablename == \"tension_fil\") {\n    return {\n        topic: \"Tension fil\",\n        payload: msg.payload.variabledata.at(-1).y\n    };\n}",
         "outputs": 1,
         "timeout": 0,
         "noerr": 0,
         "initialize": "",
         "finalize": "",
         "libs": [],
-        "x": 510,
+        "x": 520,
         "y": 340,
         "wires": [
             [
@@ -726,7 +638,7 @@
         "group": "11ba5e3dfe6326f4",
         "name": "Tension Fil",
         "label": "Tension Fil",
-        "order": 7,
+        "order": 3,
         "chartType": "line",
         "category": "topic",
         "categoryType": "msg",
@@ -749,8 +661,8 @@
         "pointShape": "circle",
         "pointRadius": 4,
         "showLegend": true,
-        "removeOlder": 1,
-        "removeOlderUnit": "60",
+        "removeOlder": "5",
+        "removeOlderUnit": "1",
         "removeOlderPoints": "",
         "colors": [
             "#0095ff",
@@ -772,7 +684,7 @@
         ],
         "gridColorDefault": true,
         "width": 6,
-        "height": 8,
+        "height": "4",
         "className": "",
         "interpolation": "smooth",
         "x": 750,
@@ -786,8 +698,8 @@
         "type": "ui-gauge",
         "z": "290a824f3a4c06df",
         "name": "Consigne Position",
-        "group": "11ba5e3dfe6326f4",
-        "order": 3,
+        "group": "0179946a8e94b94a",
+        "order": 6,
         "value": "payload",
         "valueType": "msg",
         "width": 3,
@@ -797,7 +709,7 @@
         "title": "Consigne Position",
         "alwaysShowTitle": false,
         "floatingTitlePosition": "top-left",
-        "units": "cm",
+        "units": "mm",
         "icon": "",
         "prefix": "",
         "suffix": "",
@@ -821,8 +733,8 @@
                 "textType": "label"
             }
         ],
-        "min": "50",
-        "max": "200",
+        "min": "65",
+        "max": "145",
         "sizeThickness": 16,
         "sizeGap": 4,
         "sizeKeyThickness": 8,
@@ -830,7 +742,7 @@
         "styleGlow": false,
         "className": "",
         "x": 770,
-        "y": 120,
+        "y": 180,
         "wires": [
             []
         ]
@@ -946,10 +858,10 @@
     {
         "id": "68da3817de4a7554",
         "type": "probe",
-        "probeid": "0669FF545453726687085235",
-        "probename": "ST-Link v2 0669FF545453726687085235",
+        "probeid": "0669FF485370514867125141",
+        "probename": "ST-Link v2-1B 0669FF485370514867125141",
         "protocol": "SWD",
-        "frequency": "1.8 MHz - Default",
+        "frequency": "4.6 MHz",
         "probeproperty": "{\"SWD\":[\"4.6 MHz\",\"1.8 MHz - Default\",\"950 kHz\",\"400 kHz\",\"150 kHz\"],\"JTAG\":[\"18 MHz\",\"9 MHz\",\"4.5 MHz\",\"2.25 MHz\",\"1.12 MHz - Default\",\"560 kHz\",\"280 kHz\",\"140 kHz\"]}",
         "probeversion": "ST Link firmware version V2.J47",
         "connectionType": "p2p",
@@ -967,7 +879,8 @@
         "className": "",
         "visible": "true",
         "disabled": "false",
-        "groupType": "default"
+        "groupType": "default",
+        "tab": ""
     },
     {
         "id": "11ba5e3dfe6326f4",
@@ -997,1507 +910,2571 @@
         "id": "d427aabeb6ed4f1f",
         "type": "exe-config",
         "name": "AMF",
-        "exefile": "D:\\projects\\ace-amf\\AMF\\Debug\\AMF.elf",
-        "exefolder": "D:\\projects\\ace-amf\\AMF\\Debug",
+        "exefile": "/home/juli/Documents/st/ENIB/ACE/AMF/Debug/AMF.elf",
+        "exefolder": "/home/juli/Documents/st/ENIB/ACE/AMF/Debug",
         "exevariablelist": [
             {
-                "address": "0x2000062c",
+                "address": "0x20000960",
                 "name": "__sbrk_heap_end",
                 "type": 5
             },
             {
-                "address": "0x200007c0",
+                "address": "0x20000af4",
                 "name": "_I2CBuffer[0]",
                 "type": 1
             },
             {
-                "address": "0x2000056c",
-                "name": "adc_raw",
-                "type": 5
+                "address": "0x20000714",
+                "name": "adc_raw[0]",
+                "type": 3
             },
             {
-                "address": "0x080123f8",
+                "address": "0x08014108",
                 "name": "AHBPrescTable[0]",
                 "type": 1
             },
             {
-                "address": "0x08012408",
+                "address": "0x20000008",
+                "name": "alpha",
+                "type": 9
+            },
+            {
+                "address": "0x08014118",
                 "name": "APBPrescTable[0]",
                 "type": 1
             },
             {
-                "address": "0x08012390",
+                "address": "0x080140a0",
                 "name": "boucle_courant_attributes.attr_bits",
                 "type": 5
             },
             {
-                "address": "0x08012394",
+                "address": "0x080140a4",
                 "name": "boucle_courant_attributes.cb_mem",
                 "type": 5
             },
             {
-                "address": "0x08012398",
+                "address": "0x080140a8",
                 "name": "boucle_courant_attributes.cb_size",
                 "type": 5
             },
             {
-                "address": "0x0801238c",
+                "address": "0x0801409c",
                 "name": "boucle_courant_attributes.name",
                 "type": 5
             },
             {
-                "address": "0x080123a4",
+                "address": "0x080140b4",
                 "name": "boucle_courant_attributes.priority",
                 "type": 4
             },
             {
-                "address": "0x080123ac",
+                "address": "0x080140bc",
                 "name": "boucle_courant_attributes.reserved",
                 "type": 5
             },
             {
-                "address": "0x0801239c",
+                "address": "0x080140ac",
                 "name": "boucle_courant_attributes.stack_mem",
                 "type": 5
             },
             {
-                "address": "0x080123a0",
+                "address": "0x080140b0",
                 "name": "boucle_courant_attributes.stack_size",
                 "type": 5
             },
             {
-                "address": "0x080123a8",
+                "address": "0x080140b8",
                 "name": "boucle_courant_attributes.tz_module",
                 "type": 5
             },
             {
-                "address": "0x20000584",
+                "address": "0x200008b8",
                 "name": "boucle_courantHandle",
                 "type": 5
             },
             {
-                "address": "0x080123b4",
+                "address": "0x080140c4",
                 "name": "boucle_position_attributes.attr_bits",
                 "type": 5
             },
             {
-                "address": "0x080123b8",
+                "address": "0x080140c8",
                 "name": "boucle_position_attributes.cb_mem",
                 "type": 5
             },
             {
-                "address": "0x080123bc",
+                "address": "0x080140cc",
                 "name": "boucle_position_attributes.cb_size",
                 "type": 5
             },
             {
-                "address": "0x080123b0",
+                "address": "0x080140c0",
                 "name": "boucle_position_attributes.name",
                 "type": 5
             },
             {
-                "address": "0x080123c8",
+                "address": "0x080140d8",
                 "name": "boucle_position_attributes.priority",
                 "type": 4
             },
             {
-                "address": "0x080123d0",
+                "address": "0x080140e0",
                 "name": "boucle_position_attributes.reserved",
                 "type": 5
             },
             {
-                "address": "0x080123c0",
+                "address": "0x080140d0",
                 "name": "boucle_position_attributes.stack_mem",
                 "type": 5
             },
             {
-                "address": "0x080123c4",
+                "address": "0x080140d4",
                 "name": "boucle_position_attributes.stack_size",
                 "type": 5
             },
             {
-                "address": "0x080123cc",
+                "address": "0x080140dc",
                 "name": "boucle_position_attributes.tz_module",
                 "type": 5
             },
             {
-                "address": "0x20000588",
+                "address": "0x200008bc",
                 "name": "boucle_positionHandle",
                 "type": 5
             },
             {
-                "address": "0x20000000",
+                "address": "0x2000000c",
                 "name": "consigne_position",
                 "type": 3,
                 "checked": true
             },
             {
-                "address": "0x20000570",
+                "address": "0x20000718",
                 "name": "consigne_puissance",
-                "type": 9,
-                "checked": false
+                "type": 9
             },
             {
-                "address": "0x20000574",
+                "address": "0x2000071c",
                 "name": "courant",
                 "type": 9,
                 "checked": true
             },
             {
-                "address": "0x20000008",
+                "address": "0x2000001c",
                 "name": "DefaultTuningSettings[0]",
                 "type": 1
             },
             {
-                "address": "0x2000057c",
+                "address": "0x20000724",
                 "name": "duty",
                 "type": 9,
                 "checked": true
             },
             {
-                "address": "0x200004ec",
+                "address": "0x20000690",
                 "name": "hadc1.DMA_Handle",
                 "type": 5
             },
             {
-                "address": "0x200004f8",
+                "address": "0x2000069c",
                 "name": "hadc1.ErrorCode",
                 "type": 5
             },
             {
-                "address": "0x200004b8",
+                "address": "0x2000065c",
                 "name": "hadc1.Init.ClockPrescaler",
                 "type": 5
             },
             {
-                "address": "0x200004cc",
+                "address": "0x20000670",
                 "name": "hadc1.Init.ContinuousConvMode",
                 "type": 2
             },
             {
-                "address": "0x200004c0",
+                "address": "0x20000664",
                 "name": "hadc1.Init.DataAlign",
                 "type": 5
             },
             {
-                "address": "0x200004d4",
+                "address": "0x20000678",
                 "name": "hadc1.Init.DiscontinuousConvMode",
                 "type": 2
             },
             {
-                "address": "0x200004e4",
+                "address": "0x20000688",
                 "name": "hadc1.Init.DMAContinuousRequests",
                 "type": 2
             },
             {
-                "address": "0x200004c8",
+                "address": "0x2000066c",
                 "name": "hadc1.Init.EOCSelection",
                 "type": 5
             },
             {
-                "address": "0x200004dc",
+                "address": "0x20000680",
                 "name": "hadc1.Init.ExternalTrigConv",
                 "type": 5
             },
             {
-                "address": "0x200004e0",
+                "address": "0x20000684",
                 "name": "hadc1.Init.ExternalTrigConvEdge",
                 "type": 5
             },
             {
-                "address": "0x200004d0",
+                "address": "0x20000674",
                 "name": "hadc1.Init.NbrOfConversion",
                 "type": 5
             },
             {
-                "address": "0x200004d8",
+                "address": "0x2000067c",
                 "name": "hadc1.Init.NbrOfDiscConversion",
                 "type": 5
             },
             {
-                "address": "0x200004bc",
+                "address": "0x20000660",
                 "name": "hadc1.Init.Resolution",
                 "type": 5
             },
             {
-                "address": "0x200004c4",
+                "address": "0x20000668",
                 "name": "hadc1.Init.ScanConvMode",
                 "type": 5
             },
             {
-                "address": "0x200004b4",
+                "address": "0x20000658",
                 "name": "hadc1.Instance",
                 "type": 5
             },
             {
-                "address": "0x200004f0",
+                "address": "0x20000694",
                 "name": "hadc1.Lock",
                 "type": 2
             },
             {
-                "address": "0x200004e8",
+                "address": "0x2000068c",
                 "name": "hadc1.NbrOfCurrentConversionRank",
                 "type": 5
             },
             {
-                "address": "0x200004f4",
+                "address": "0x20000698",
                 "name": "hadc1.State",
                 "type": 5
             },
             {
-                "address": "0x20000550",
+                "address": "0x200006f4",
                 "name": "hdma_adc1.ErrorCode",
                 "type": 5
             },
             {
-                "address": "0x20000500",
+                "address": "0x200006a4",
                 "name": "hdma_adc1.Init.Channel",
                 "type": 5
             },
             {
-                "address": "0x20000504",
+                "address": "0x200006a8",
                 "name": "hdma_adc1.Init.Direction",
                 "type": 5
             },
             {
-                "address": "0x20000520",
+                "address": "0x200006c4",
                 "name": "hdma_adc1.Init.FIFOMode",
                 "type": 5
             },
             {
-                "address": "0x20000524",
+                "address": "0x200006c8",
                 "name": "hdma_adc1.Init.FIFOThreshold",
                 "type": 5
             },
             {
-                "address": "0x20000528",
+                "address": "0x200006cc",
                 "name": "hdma_adc1.Init.MemBurst",
                 "type": 5
             },
             {
-                "address": "0x20000514",
+                "address": "0x200006b8",
                 "name": "hdma_adc1.Init.MemDataAlignment",
                 "type": 5
             },
             {
-                "address": "0x2000050c",
+                "address": "0x200006b0",
                 "name": "hdma_adc1.Init.MemInc",
                 "type": 5
             },
             {
-                "address": "0x20000518",
+                "address": "0x200006bc",
                 "name": "hdma_adc1.Init.Mode",
                 "type": 5
             },
             {
-                "address": "0x2000052c",
+                "address": "0x200006d0",
                 "name": "hdma_adc1.Init.PeriphBurst",
                 "type": 5
             },
             {
-                "address": "0x20000510",
+                "address": "0x200006b4",
                 "name": "hdma_adc1.Init.PeriphDataAlignment",
                 "type": 5
             },
             {
-                "address": "0x20000508",
+                "address": "0x200006ac",
                 "name": "hdma_adc1.Init.PeriphInc",
                 "type": 5
             },
             {
-                "address": "0x2000051c",
+                "address": "0x200006c0",
                 "name": "hdma_adc1.Init.Priority",
                 "type": 5
             },
             {
-                "address": "0x200004fc",
+                "address": "0x200006a0",
                 "name": "hdma_adc1.Instance",
                 "type": 5
             },
             {
-                "address": "0x20000530",
+                "address": "0x200006d4",
                 "name": "hdma_adc1.Lock",
                 "type": 2
             },
             {
-                "address": "0x20000534",
+                "address": "0x200006d8",
                 "name": "hdma_adc1.Parent",
                 "type": 5
             },
             {
-                "address": "0x20000531",
+                "address": "0x200006d5",
                 "name": "hdma_adc1.State",
                 "type": 2
             },
             {
-                "address": "0x20000554",
+                "address": "0x200006f8",
                 "name": "hdma_adc1.StreamBaseAddress",
                 "type": 5
             },
             {
-                "address": "0x20000558",
+                "address": "0x200006fc",
                 "name": "hdma_adc1.StreamIndex",
                 "type": 5
             },
             {
-                "address": "0x2000054c",
+                "address": "0x200006f0",
                 "name": "hdma_adc1.XferAbortCallback",
                 "type": 5
             },
             {
-                "address": "0x20000538",
+                "address": "0x200006dc",
                 "name": "hdma_adc1.XferCpltCallback",
                 "type": 5
             },
             {
-                "address": "0x20000548",
+                "address": "0x200006ec",
                 "name": "hdma_adc1.XferErrorCallback",
                 "type": 5
             },
             {
-                "address": "0x2000053c",
+                "address": "0x200006e0",
                 "name": "hdma_adc1.XferHalfCpltCallback",
                 "type": 5
             },
             {
-                "address": "0x20000540",
+                "address": "0x200006e4",
                 "name": "hdma_adc1.XferM1CpltCallback",
                 "type": 5
             },
             {
-                "address": "0x20000544",
+                "address": "0x200006e8",
                 "name": "hdma_adc1.XferM1HalfCpltCallback",
                 "type": 5
             },
             {
-                "address": "0x200007a4",
+                "address": "0x20000ad8",
                 "name": "hdma_usart2_rx.ErrorCode",
                 "type": 5
             },
             {
-                "address": "0x20000754",
+                "address": "0x20000a88",
                 "name": "hdma_usart2_rx.Init.Channel",
                 "type": 5
             },
             {
-                "address": "0x20000758",
+                "address": "0x20000a8c",
                 "name": "hdma_usart2_rx.Init.Direction",
                 "type": 5
             },
             {
-                "address": "0x20000774",
+                "address": "0x20000aa8",
                 "name": "hdma_usart2_rx.Init.FIFOMode",
                 "type": 5
             },
             {
-                "address": "0x20000778",
+                "address": "0x20000aac",
                 "name": "hdma_usart2_rx.Init.FIFOThreshold",
                 "type": 5
             },
             {
-                "address": "0x2000077c",
+                "address": "0x20000ab0",
                 "name": "hdma_usart2_rx.Init.MemBurst",
                 "type": 5
             },
             {
-                "address": "0x20000768",
+                "address": "0x20000a9c",
                 "name": "hdma_usart2_rx.Init.MemDataAlignment",
                 "type": 5
             },
             {
-                "address": "0x20000760",
+                "address": "0x20000a94",
                 "name": "hdma_usart2_rx.Init.MemInc",
                 "type": 5
             },
             {
-                "address": "0x2000076c",
+                "address": "0x20000aa0",
                 "name": "hdma_usart2_rx.Init.Mode",
                 "type": 5
             },
             {
-                "address": "0x20000780",
+                "address": "0x20000ab4",
                 "name": "hdma_usart2_rx.Init.PeriphBurst",
                 "type": 5
             },
             {
-                "address": "0x20000764",
+                "address": "0x20000a98",
                 "name": "hdma_usart2_rx.Init.PeriphDataAlignment",
                 "type": 5
             },
             {
-                "address": "0x2000075c",
+                "address": "0x20000a90",
                 "name": "hdma_usart2_rx.Init.PeriphInc",
                 "type": 5
             },
             {
-                "address": "0x20000770",
+                "address": "0x20000aa4",
                 "name": "hdma_usart2_rx.Init.Priority",
                 "type": 5
             },
             {
-                "address": "0x20000750",
+                "address": "0x20000a84",
                 "name": "hdma_usart2_rx.Instance",
                 "type": 5
             },
             {
-                "address": "0x20000784",
+                "address": "0x20000ab8",
                 "name": "hdma_usart2_rx.Lock",
                 "type": 2
             },
             {
-                "address": "0x20000788",
+                "address": "0x20000abc",
                 "name": "hdma_usart2_rx.Parent",
                 "type": 5
             },
             {
-                "address": "0x20000785",
+                "address": "0x20000ab9",
                 "name": "hdma_usart2_rx.State",
                 "type": 2
             },
             {
-                "address": "0x200007a8",
+                "address": "0x20000adc",
                 "name": "hdma_usart2_rx.StreamBaseAddress",
                 "type": 5
             },
             {
-                "address": "0x200007ac",
+                "address": "0x20000ae0",
                 "name": "hdma_usart2_rx.StreamIndex",
                 "type": 5
             },
             {
-                "address": "0x200007a0",
+                "address": "0x20000ad4",
                 "name": "hdma_usart2_rx.XferAbortCallback",
                 "type": 5
             },
             {
-                "address": "0x2000078c",
+                "address": "0x20000ac0",
                 "name": "hdma_usart2_rx.XferCpltCallback",
                 "type": 5
             },
             {
-                "address": "0x2000079c",
+                "address": "0x20000ad0",
                 "name": "hdma_usart2_rx.XferErrorCallback",
                 "type": 5
             },
             {
-                "address": "0x20000790",
+                "address": "0x20000ac4",
                 "name": "hdma_usart2_rx.XferHalfCpltCallback",
                 "type": 5
             },
             {
-                "address": "0x20000794",
+                "address": "0x20000ac8",
                 "name": "hdma_usart2_rx.XferM1CpltCallback",
                 "type": 5
             },
             {
-                "address": "0x20000798",
+                "address": "0x20000acc",
                 "name": "hdma_usart2_rx.XferM1HalfCpltCallback",
                 "type": 5
             },
             {
-                "address": "0x200005d4",
+                "address": "0x20000908",
                 "name": "hi2c1.Devaddress",
                 "type": 5
             },
             {
-                "address": "0x200005d0",
+                "address": "0x20000904",
                 "name": "hi2c1.ErrorCode",
                 "type": 5
             },
             {
-                "address": "0x200005e0",
+                "address": "0x20000914",
                 "name": "hi2c1.EventCount",
                 "type": 5
             },
             {
-                "address": "0x200005c8",
+                "address": "0x200008fc",
                 "name": "hi2c1.hdmarx",
                 "type": 5
             },
             {
-                "address": "0x200005c4",
+                "address": "0x200008f8",
                 "name": "hi2c1.hdmatx",
                 "type": 5
             },
             {
-                "address": "0x200005a0",
+                "address": "0x200008d4",
                 "name": "hi2c1.Init.AddressingMode",
                 "type": 5
             },
             {
-                "address": "0x20000594",
+                "address": "0x200008c8",
                 "name": "hi2c1.Init.ClockSpeed",
                 "type": 5
             },
             {
-                "address": "0x200005a4",
+                "address": "0x200008d8",
                 "name": "hi2c1.Init.DualAddressMode",
                 "type": 5
             },
             {
-                "address": "0x20000598",
+                "address": "0x200008cc",
                 "name": "hi2c1.Init.DutyCycle",
                 "type": 5
             },
             {
-                "address": "0x200005ac",
+                "address": "0x200008e0",
                 "name": "hi2c1.Init.GeneralCallMode",
                 "type": 5
             },
             {
-                "address": "0x200005b0",
+                "address": "0x200008e4",
                 "name": "hi2c1.Init.NoStretchMode",
                 "type": 5
             },
             {
-                "address": "0x2000059c",
+                "address": "0x200008d0",
                 "name": "hi2c1.Init.OwnAddress1",
                 "type": 5
             },
             {
-                "address": "0x200005a8",
+                "address": "0x200008dc",
                 "name": "hi2c1.Init.OwnAddress2",
                 "type": 5
             },
             {
-                "address": "0x20000590",
+                "address": "0x200008c4",
                 "name": "hi2c1.Instance",
                 "type": 5
             },
             {
-                "address": "0x200005cc",
+                "address": "0x20000900",
                 "name": "hi2c1.Lock",
                 "type": 2
             },
             {
-                "address": "0x200005d8",
+                "address": "0x2000090c",
                 "name": "hi2c1.Memaddress",
                 "type": 5
             },
             {
-                "address": "0x200005dc",
+                "address": "0x20000910",
                 "name": "hi2c1.MemaddSize",
                 "type": 5
             },
             {
-                "address": "0x200005ce",
+                "address": "0x20000902",
                 "name": "hi2c1.Mode",
                 "type": 2
             },
             {
-                "address": "0x200005b4",
+                "address": "0x200008e8",
                 "name": "hi2c1.pBuffPtr",
                 "type": 5
             },
             {
-                "address": "0x200005c0",
+                "address": "0x200008f4",
                 "name": "hi2c1.PreviousState",
                 "type": 5
             },
             {
-                "address": "0x200005cd",
+                "address": "0x20000901",
                 "name": "hi2c1.State",
                 "type": 2
             },
             {
-                "address": "0x200005ba",
+                "address": "0x200008ee",
                 "name": "hi2c1.XferCount",
                 "type": 3
             },
             {
-                "address": "0x200005bc",
+                "address": "0x200008f0",
                 "name": "hi2c1.XferOptions",
                 "type": 5
             },
             {
-                "address": "0x200005b8",
+                "address": "0x200008ec",
                 "name": "hi2c1.XferSize",
                 "type": 3
             },
             {
-                "address": "0x20000600",
+                "address": "0x20000934",
                 "name": "htim11.Channel",
                 "type": 2
             },
             {
-                "address": "0x20000626",
+                "address": "0x2000095a",
                 "name": "htim11.ChannelNState[0]",
                 "type": 2
             },
             {
-                "address": "0x20000622",
+                "address": "0x20000956",
                 "name": "htim11.ChannelState[0]",
                 "type": 2
             },
             {
-                "address": "0x2000062a",
+                "address": "0x2000095e",
                 "name": "htim11.DMABurstState",
                 "type": 2
             },
             {
-                "address": "0x20000604",
+                "address": "0x20000938",
                 "name": "htim11.hdma[0]",
                 "type": 5
             },
             {
-                "address": "0x200005fc",
+                "address": "0x20000930",
                 "name": "htim11.Init.AutoReloadPreload",
                 "type": 5
             },
             {
-                "address": "0x200005f4",
+                "address": "0x20000928",
                 "name": "htim11.Init.ClockDivision",
                 "type": 5
             },
             {
-                "address": "0x200005ec",
+                "address": "0x20000920",
                 "name": "htim11.Init.CounterMode",
                 "type": 5
             },
             {
-                "address": "0x200005f0",
+                "address": "0x20000924",
                 "name": "htim11.Init.Period",
                 "type": 5
             },
             {
-                "address": "0x200005e8",
+                "address": "0x2000091c",
                 "name": "htim11.Init.Prescaler",
                 "type": 5
             },
             {
-                "address": "0x200005f8",
+                "address": "0x2000092c",
                 "name": "htim11.Init.RepetitionCounter",
                 "type": 5
             },
             {
-                "address": "0x200005e4",
+                "address": "0x20000918",
                 "name": "htim11.Instance",
                 "type": 5
             },
             {
-                "address": "0x20000620",
+                "address": "0x20000954",
                 "name": "htim11.Lock",
                 "type": 2
             },
             {
-                "address": "0x20000621",
+                "address": "0x20000955",
                 "name": "htim11.State",
                 "type": 2
             },
             {
-                "address": "0x2000064c",
+                "address": "0x20000980",
                 "name": "htim2.Channel",
                 "type": 2
             },
             {
-                "address": "0x20000672",
+                "address": "0x200009a6",
                 "name": "htim2.ChannelNState[0]",
                 "type": 2
             },
             {
-                "address": "0x2000066e",
+                "address": "0x200009a2",
                 "name": "htim2.ChannelState[0]",
                 "type": 2
             },
             {
-                "address": "0x20000676",
+                "address": "0x200009aa",
                 "name": "htim2.DMABurstState",
                 "type": 2
             },
             {
-                "address": "0x20000650",
+                "address": "0x20000984",
                 "name": "htim2.hdma[0]",
                 "type": 5
             },
             {
-                "address": "0x20000648",
+                "address": "0x2000097c",
                 "name": "htim2.Init.AutoReloadPreload",
                 "type": 5
             },
             {
-                "address": "0x20000640",
+                "address": "0x20000974",
                 "name": "htim2.Init.ClockDivision",
                 "type": 5
             },
             {
-                "address": "0x20000638",
+                "address": "0x2000096c",
                 "name": "htim2.Init.CounterMode",
                 "type": 5
             },
             {
-                "address": "0x2000063c",
+                "address": "0x20000970",
                 "name": "htim2.Init.Period",
                 "type": 5
             },
             {
-                "address": "0x20000634",
+                "address": "0x20000968",
                 "name": "htim2.Init.Prescaler",
                 "type": 5
             },
             {
-                "address": "0x20000644",
+                "address": "0x20000978",
                 "name": "htim2.Init.RepetitionCounter",
                 "type": 5
             },
             {
-                "address": "0x20000630",
+                "address": "0x20000964",
                 "name": "htim2.Instance",
                 "type": 5
             },
             {
-                "address": "0x2000066c",
+                "address": "0x200009a0",
                 "name": "htim2.Lock",
                 "type": 2
             },
             {
-                "address": "0x2000066d",
+                "address": "0x200009a1",
                 "name": "htim2.State",
                 "type": 2
             },
             {
-                "address": "0x20000694",
+                "address": "0x200009c8",
                 "name": "htim3.Channel",
                 "type": 2
             },
             {
-                "address": "0x200006ba",
+                "address": "0x200009ee",
                 "name": "htim3.ChannelNState[0]",
                 "type": 2
             },
             {
-                "address": "0x200006b6",
+                "address": "0x200009ea",
                 "name": "htim3.ChannelState[0]",
                 "type": 2
             },
             {
-                "address": "0x200006be",
+                "address": "0x200009f2",
                 "name": "htim3.DMABurstState",
                 "type": 2
             },
             {
-                "address": "0x20000698",
+                "address": "0x200009cc",
                 "name": "htim3.hdma[0]",
                 "type": 5
             },
             {
-                "address": "0x20000690",
+                "address": "0x200009c4",
                 "name": "htim3.Init.AutoReloadPreload",
                 "type": 5
             },
             {
-                "address": "0x20000688",
+                "address": "0x200009bc",
                 "name": "htim3.Init.ClockDivision",
                 "type": 5
             },
             {
-                "address": "0x20000680",
+                "address": "0x200009b4",
                 "name": "htim3.Init.CounterMode",
                 "type": 5
             },
             {
-                "address": "0x20000684",
+                "address": "0x200009b8",
                 "name": "htim3.Init.Period",
                 "type": 5
             },
             {
-                "address": "0x2000067c",
+                "address": "0x200009b0",
                 "name": "htim3.Init.Prescaler",
                 "type": 5
             },
             {
-                "address": "0x2000068c",
+                "address": "0x200009c0",
                 "name": "htim3.Init.RepetitionCounter",
                 "type": 5
             },
             {
-                "address": "0x20000678",
+                "address": "0x200009ac",
                 "name": "htim3.Instance",
                 "type": 5
             },
             {
-                "address": "0x200006b4",
+                "address": "0x200009e8",
                 "name": "htim3.Lock",
                 "type": 2
             },
             {
-                "address": "0x200006b5",
+                "address": "0x200009e9",
                 "name": "htim3.State",
                 "type": 2
             },
             {
-                "address": "0x200006dc",
+                "address": "0x20000a10",
                 "name": "htim5.Channel",
                 "type": 2
             },
             {
-                "address": "0x20000702",
+                "address": "0x20000a36",
                 "name": "htim5.ChannelNState[0]",
                 "type": 2
             },
             {
-                "address": "0x200006fe",
+                "address": "0x20000a32",
                 "name": "htim5.ChannelState[0]",
                 "type": 2
             },
             {
-                "address": "0x20000706",
+                "address": "0x20000a3a",
                 "name": "htim5.DMABurstState",
                 "type": 2
             },
             {
-                "address": "0x200006e0",
+                "address": "0x20000a14",
                 "name": "htim5.hdma[0]",
                 "type": 5
             },
             {
-                "address": "0x200006d8",
+                "address": "0x20000a0c",
                 "name": "htim5.Init.AutoReloadPreload",
                 "type": 5
             },
             {
-                "address": "0x200006d0",
+                "address": "0x20000a04",
                 "name": "htim5.Init.ClockDivision",
                 "type": 5
             },
             {
-                "address": "0x200006c8",
+                "address": "0x200009fc",
                 "name": "htim5.Init.CounterMode",
                 "type": 5
             },
             {
-                "address": "0x200006cc",
+                "address": "0x20000a00",
                 "name": "htim5.Init.Period",
                 "type": 5
             },
             {
-                "address": "0x200006c4",
+                "address": "0x200009f8",
                 "name": "htim5.Init.Prescaler",
                 "type": 5
             },
             {
-                "address": "0x200006d4",
+                "address": "0x20000a08",
                 "name": "htim5.Init.RepetitionCounter",
                 "type": 5
             },
             {
-                "address": "0x200006c0",
+                "address": "0x200009f4",
                 "name": "htim5.Instance",
                 "type": 5
             },
             {
-                "address": "0x200006fc",
+                "address": "0x20000a30",
                 "name": "htim5.Lock",
                 "type": 2
             },
             {
-                "address": "0x200006fd",
+                "address": "0x20000a31",
                 "name": "htim5.State",
                 "type": 2
             },
             {
-                "address": "0x2000074c",
+                "address": "0x20000a80",
                 "name": "huart2.ErrorCode",
                 "type": 5
             },
             {
-                "address": "0x20000749",
+                "address": "0x20000a7d",
                 "name": "huart2.gState",
                 "type": 2
             },
             {
-                "address": "0x20000744",
+                "address": "0x20000a78",
                 "name": "huart2.hdmarx",
                 "type": 5
             },
             {
-                "address": "0x20000740",
+                "address": "0x20000a74",
                 "name": "huart2.hdmatx",
                 "type": 5
             },
             {
-                "address": "0x2000070c",
+                "address": "0x20000a40",
                 "name": "huart2.Init.BaudRate",
                 "type": 5
             },
             {
-                "address": "0x20000720",
+                "address": "0x20000a54",
                 "name": "huart2.Init.HwFlowCtl",
                 "type": 5
             },
             {
-                "address": "0x2000071c",
+                "address": "0x20000a50",
                 "name": "huart2.Init.Mode",
                 "type": 5
             },
             {
-                "address": "0x20000724",
+                "address": "0x20000a58",
                 "name": "huart2.Init.OverSampling",
                 "type": 5
             },
             {
-                "address": "0x20000718",
+                "address": "0x20000a4c",
                 "name": "huart2.Init.Parity",
                 "type": 5
             },
             {
-                "address": "0x20000714",
+                "address": "0x20000a48",
                 "name": "huart2.Init.StopBits",
                 "type": 5
             },
             {
-                "address": "0x20000710",
+                "address": "0x20000a44",
                 "name": "huart2.Init.WordLength",
                 "type": 5
             },
             {
-                "address": "0x20000708",
+                "address": "0x20000a3c",
                 "name": "huart2.Instance",
                 "type": 5
             },
             {
-                "address": "0x20000748",
+                "address": "0x20000a7c",
                 "name": "huart2.Lock",
                 "type": 2
             },
             {
-                "address": "0x20000730",
+                "address": "0x20000a64",
                 "name": "huart2.pRxBuffPtr",
                 "type": 5
             },
             {
-                "address": "0x20000728",
+                "address": "0x20000a5c",
                 "name": "huart2.pTxBuffPtr",
                 "type": 5
             },
             {
-                "address": "0x20000738",
+                "address": "0x20000a6c",
                 "name": "huart2.ReceptionType",
                 "type": 5
             },
             {
-                "address": "0x2000073c",
+                "address": "0x20000a70",
                 "name": "huart2.RxEventType",
                 "type": 5
             },
             {
-                "address": "0x2000074a",
+                "address": "0x20000a7e",
                 "name": "huart2.RxState",
                 "type": 2
             },
             {
-                "address": "0x20000736",
+                "address": "0x20000a6a",
                 "name": "huart2.RxXferCount",
                 "type": 3
             },
             {
-                "address": "0x20000734",
+                "address": "0x20000a68",
                 "name": "huart2.RxXferSize",
                 "type": 3
             },
             {
-                "address": "0x2000072e",
+                "address": "0x20000a62",
                 "name": "huart2.TxXferCount",
                 "type": 3
             },
             {
-                "address": "0x2000072c",
+                "address": "0x20000a60",
                 "name": "huart2.TxXferSize",
                 "type": 3
             },
             {
-                "address": "0x200000fc",
+                "address": "0x20000110",
                 "name": "InterruptThresholdSettings[0]",
                 "type": 1
             },
             {
-                "address": "0x20000804",
+                "address": "0x20000ba8",
                 "name": "KernelState",
                 "type": 4
             },
             {
-                "address": "0x20000002",
+                "address": "0x20000004",
+                "name": "pid_i",
+                "type": 9
+            },
+            {
+                "address": "0x20000000",
+                "name": "pid_p",
+                "type": 9
+            },
+            {
+                "address": "0x2000000e",
                 "name": "position",
                 "type": 3,
                 "checked": true
             },
             {
-                "address": "0x20000578",
+                "address": "0x20000010",
+                "name": "position_raw",
+                "type": 3
+            },
+            {
+                "address": "0x20000720",
                 "name": "puissance",
                 "type": 9,
                 "checked": true
             },
             {
-                "address": "0x20000f98",
+                "address": "0x2000133c",
                 "name": "pxCurrentTCB",
                 "type": 5
             },
             {
-                "address": "0x200014c0",
+                "address": "0x20001864",
                 "name": "pxCurrentTimerList",
                 "type": 5
             },
             {
-                "address": "0x20001424",
+                "address": "0x200017c8",
                 "name": "pxDelayedTaskList",
                 "type": 5
             },
             {
-                "address": "0x200051d4",
+                "address": "0x20005578",
                 "name": "pxEnd",
                 "type": 5
             },
             {
-                "address": "0x20001428",
+                "address": "0x200017cc",
                 "name": "pxOverflowDelayedTaskList",
                 "type": 5
             },
             {
-                "address": "0x200014c4",
+                "address": "0x20001868",
                 "name": "pxOverflowTimerList",
                 "type": 5
             },
             {
-                "address": "0x20000fa0",
+                "address": "0x20001344",
                 "name": "pxReadyTasksLists[0].pxIndex",
                 "type": 5
             },
             {
-                "address": "0x20000f9c",
+                "address": "0x20001340",
                 "name": "pxReadyTasksLists[0].uxNumberOfItems",
                 "type": 5
             },
             {
-                "address": "0x20000fa8",
+                "address": "0x2000134c",
                 "name": "pxReadyTasksLists[0].xListEnd.pxNext",
                 "type": 5
             },
             {
-                "address": "0x20000fac",
+                "address": "0x20001350",
                 "name": "pxReadyTasksLists[0].xListEnd.pxPrevious",
                 "type": 5
             },
             {
-                "address": "0x20000fa4",
+                "address": "0x20001348",
                 "name": "pxReadyTasksLists[0].xListEnd.xItemValue",
                 "type": 5
             },
             {
-                "address": "0x200002b4",
+                "address": "0x20000b98",
+                "name": "RangingMeasurementData.AmbientRateRtnMegaCps",
+                "type": 5
+            },
+            {
+                "address": "0x20000b9c",
+                "name": "RangingMeasurementData.EffectiveSpadRtnCount",
+                "type": 3
+            },
+            {
+                "address": "0x20000b8c",
+                "name": "RangingMeasurementData.MeasurementTimeUsec",
+                "type": 5
+            },
+            {
+                "address": "0x20000b92",
+                "name": "RangingMeasurementData.RangeDMaxMilliMeter",
+                "type": 3
+            },
+            {
+                "address": "0x20000b9f",
+                "name": "RangingMeasurementData.RangeFractionalPart",
+                "type": 1
+            },
+            {
+                "address": "0x20000b90",
+                "name": "RangingMeasurementData.RangeMilliMeter",
+                "type": 3
+            },
+            {
+                "address": "0x20000ba0",
+                "name": "RangingMeasurementData.RangeStatus",
+                "type": 1
+            },
+            {
+                "address": "0x20000b94",
+                "name": "RangingMeasurementData.SignalRateRtnMegaCps",
+                "type": 5
+            },
+            {
+                "address": "0x20000b88",
+                "name": "RangingMeasurementData.TimeStamp",
+                "type": 5
+            },
+            {
+                "address": "0x20000b9e",
+                "name": "RangingMeasurementData.ZoneId",
+                "type": 1
+            },
+            {
+                "address": "0x200002c8",
                 "name": "refArrayQuadrants[0]",
                 "type": 5
             },
             {
-                "address": "0x200007b0",
+                "address": "0x20000ae4",
                 "name": "RX_BUF[0]",
                 "type": 2
             },
             {
-                "address": "0x20000564",
+                "address": "0x20000708",
                 "name": "semaphore_courant",
                 "type": 5
             },
             {
-                "address": "0x20000568",
+                "address": "0x20000710",
+                "name": "semaphore_err",
+                "type": 5
+            },
+            {
+                "address": "0x2000070c",
                 "name": "semaphore_position",
                 "type": 5
             },
             {
-                "address": "0x20000004",
+                "address": "0x20000018",
                 "name": "SystemCoreClock",
                 "type": 5
             },
             {
-                "address": "0x20000580",
+                "address": "0x20000014",
                 "name": "tension_fil",
                 "type": 9,
                 "checked": true
             },
             {
-                "address": "0x080123d8",
+                "address": "0x080140e8",
                 "name": "test_attributes.attr_bits",
                 "type": 5
             },
             {
-                "address": "0x080123dc",
+                "address": "0x080140ec",
                 "name": "test_attributes.cb_mem",
                 "type": 5
             },
             {
-                "address": "0x080123e0",
+                "address": "0x080140f0",
                 "name": "test_attributes.cb_size",
                 "type": 5
             },
             {
-                "address": "0x080123d4",
+                "address": "0x080140e4",
                 "name": "test_attributes.name",
                 "type": 5
             },
             {
-                "address": "0x080123ec",
+                "address": "0x080140fc",
                 "name": "test_attributes.priority",
                 "type": 4
             },
             {
-                "address": "0x080123f4",
+                "address": "0x08014104",
                 "name": "test_attributes.reserved",
                 "type": 5
             },
             {
-                "address": "0x080123e4",
+                "address": "0x080140f4",
                 "name": "test_attributes.stack_mem",
                 "type": 5
             },
             {
-                "address": "0x080123e8",
+                "address": "0x080140f8",
                 "name": "test_attributes.stack_size",
                 "type": 5
             },
             {
-                "address": "0x080123f0",
+                "address": "0x08014100",
                 "name": "test_attributes.tz_module",
                 "type": 5
             },
             {
-                "address": "0x2000058c",
+                "address": "0x200008c0",
                 "name": "testHandle",
                 "type": 5
             },
             {
-                "address": "0x200015cc",
+                "address": "0x20001970",
                 "name": "ucHeap[0]",
                 "type": 1
             },
             {
-                "address": "0x200015c4",
+                "address": "0x20001968",
                 "name": "ucMaxSysCallPriority",
                 "type": 1
             },
             {
-                "address": "0x200015c8",
+                "address": "0x2000196c",
                 "name": "ulMaxPRIGROUPValue",
                 "type": 5
             },
             {
-                "address": "0x20000800",
+                "address": "0x20000ba4",
                 "name": "uwTick",
                 "type": 5
             },
             {
-                "address": "0x200002c8",
+                "address": "0x2000046c",
                 "name": "uwTickFreq",
                 "type": 2
             },
             {
-                "address": "0x200002c4",
+                "address": "0x20000468",
                 "name": "uwTickPrio",
                 "type": 5
             },
             {
-                "address": "0x200002cc",
+                "address": "0x20000470",
                 "name": "uxCriticalNesting",
                 "type": 5
             },
             {
-                "address": "0x2000146c",
+                "address": "0x20001810",
                 "name": "uxCurrentNumberOfTasks",
                 "type": 5
             },
             {
-                "address": "0x20001454",
+                "address": "0x200017f8",
                 "name": "uxDeletedTasksWaitingCleanUp",
                 "type": 5
             },
             {
-                "address": "0x20001494",
+                "address": "0x20001838",
                 "name": "uxSchedulerSuspended",
                 "type": 5
             },
             {
-                "address": "0x20001488",
+                "address": "0x2000182c",
                 "name": "uxTaskNumber",
                 "type": 5
             },
             {
-                "address": "0x20001474",
+                "address": "0x20001818",
                 "name": "uxTopReadyPriority",
                 "type": 5
             },
             {
-                "address": "0x2000149c",
+                "address": "0x2000089e",
+                "name": "vl53l0x_dev.comms_speed_khz",
+                "type": 3
+            },
+            {
+                "address": "0x2000089c",
+                "name": "vl53l0x_dev.comms_type",
+                "type": 1
+            },
+            {
+                "address": "0x20000738",
+                "name": "vl53l0x_dev.Data.CurrentParameters.DeviceMode",
+                "type": 1
+            },
+            {
+                "address": "0x20000739",
+                "name": "vl53l0x_dev.Data.CurrentParameters.HistogramMode",
+                "type": 1
+            },
+            {
+                "address": "0x20000740",
+                "name": "vl53l0x_dev.Data.CurrentParameters.InterMeasurementPeriodMilliSeconds",
+                "type": 5
+            },
+            {
+                "address": "0x20000750",
+                "name": "vl53l0x_dev.Data.CurrentParameters.LimitChecksEnable[0]",
+                "type": 1
+            },
+            {
+                "address": "0x20000756",
+                "name": "vl53l0x_dev.Data.CurrentParameters.LimitChecksStatus[0]",
+                "type": 1
+            },
+            {
+                "address": "0x2000075c",
+                "name": "vl53l0x_dev.Data.CurrentParameters.LimitChecksValue[0]",
+                "type": 5
+            },
+            {
+                "address": "0x2000073c",
+                "name": "vl53l0x_dev.Data.CurrentParameters.MeasurementTimingBudgetMicroSeconds",
+                "type": 5
+            },
+            {
+                "address": "0x2000074c",
+                "name": "vl53l0x_dev.Data.CurrentParameters.RangeOffsetMicroMeters",
+                "type": 6
+            },
+            {
+                "address": "0x20000774",
+                "name": "vl53l0x_dev.Data.CurrentParameters.WrapAroundCheckEnable",
+                "type": 1
+            },
+            {
+                "address": "0x20000744",
+                "name": "vl53l0x_dev.Data.CurrentParameters.XTalkCompensationEnable",
+                "type": 1
+            },
+            {
+                "address": "0x20000746",
+                "name": "vl53l0x_dev.Data.CurrentParameters.XTalkCompensationRangeMilliMeter",
+                "type": 3
+            },
+            {
+                "address": "0x20000748",
+                "name": "vl53l0x_dev.Data.CurrentParameters.XTalkCompensationRateMegaCps",
+                "type": 5
+            },
+            {
+                "address": "0x20000804",
+                "name": "vl53l0x_dev.Data.DeviceSpecificParameters.FinalRangeTimeoutMicroSecs",
+                "type": 5
+            },
+            {
+                "address": "0x20000808",
+                "name": "vl53l0x_dev.Data.DeviceSpecificParameters.FinalRangeVcselPulsePeriod",
+                "type": 1
+            },
+            {
+                "address": "0x20000800",
+                "name": "vl53l0x_dev.Data.DeviceSpecificParameters.LastEncodedTimeout",
+                "type": 3
+            },
+            {
+                "address": "0x20000819",
+                "name": "vl53l0x_dev.Data.DeviceSpecificParameters.ModuleId",
+                "type": 1
+            },
+            {
+                "address": "0x200007fc",
+                "name": "vl53l0x_dev.Data.DeviceSpecificParameters.OscFrequencyMHz",
+                "type": 5
+            },
+            {
+                "address": "0x20000844",
+                "name": "vl53l0x_dev.Data.DeviceSpecificParameters.PartUIDLower",
+                "type": 5
+            },
+            {
+                "address": "0x20000840",
+                "name": "vl53l0x_dev.Data.DeviceSpecificParameters.PartUIDUpper",
+                "type": 5
+            },
+            {
+                "address": "0x20000802",
+                "name": "vl53l0x_dev.Data.DeviceSpecificParameters.Pin0GpioFunctionality",
+                "type": 1
+            },
+            {
+                "address": "0x2000080c",
+                "name": "vl53l0x_dev.Data.DeviceSpecificParameters.PreRangeTimeoutMicroSecs",
+                "type": 5
+            },
+            {
+                "address": "0x20000810",
+                "name": "vl53l0x_dev.Data.DeviceSpecificParameters.PreRangeVcselPulsePeriod",
+                "type": 1
+            },
+            {
+                "address": "0x2000081b",
+                "name": "vl53l0x_dev.Data.DeviceSpecificParameters.ProductId[0]",
+                "type": 2
+            },
+            {
+                "address": "0x20000818",
+                "name": "vl53l0x_dev.Data.DeviceSpecificParameters.ReadDataFromDeviceDone",
+                "type": 1
+            },
+            {
+                "address": "0x2000083b",
+                "name": "vl53l0x_dev.Data.DeviceSpecificParameters.ReferenceSpadCount",
+                "type": 1
+            },
+            {
+                "address": "0x2000083c",
+                "name": "vl53l0x_dev.Data.DeviceSpecificParameters.ReferenceSpadType",
+                "type": 1
+            },
+            {
+                "address": "0x2000083d",
+                "name": "vl53l0x_dev.Data.DeviceSpecificParameters.RefSpadsInitialised",
+                "type": 1
+            },
+            {
+                "address": "0x2000081a",
+                "name": "vl53l0x_dev.Data.DeviceSpecificParameters.Revision",
+                "type": 1
+            },
+            {
+                "address": "0x20000816",
+                "name": "vl53l0x_dev.Data.DeviceSpecificParameters.SigmaEstEffAmbWidth",
+                "type": 3
+            },
+            {
+                "address": "0x20000814",
+                "name": "vl53l0x_dev.Data.DeviceSpecificParameters.SigmaEstEffPulseWidth",
+                "type": 3
+            },
+            {
+                "address": "0x20000812",
+                "name": "vl53l0x_dev.Data.DeviceSpecificParameters.SigmaEstRefArray",
+                "type": 3
+            },
+            {
+                "address": "0x20000848",
+                "name": "vl53l0x_dev.Data.DeviceSpecificParameters.SignalRateMeasFixed400mm",
+                "type": 5
+            },
+            {
+                "address": "0x2000087c",
+                "name": "vl53l0x_dev.Data.DmaxCalRangeMilliMeter",
+                "type": 3
+            },
+            {
+                "address": "0x20000880",
+                "name": "vl53l0x_dev.Data.DmaxCalSignalRateRtnMegaCps",
+                "type": 5
+            },
+            {
+                "address": "0x20000728",
+                "name": "vl53l0x_dev.Data.DMaxData.AmbTuningWindowFactor_K",
+                "type": 6
+            },
+            {
+                "address": "0x2000072c",
+                "name": "vl53l0x_dev.Data.DMaxData.RetSignalAt0mm",
+                "type": 6
+            },
+            {
+                "address": "0x200007f6",
+                "name": "vl53l0x_dev.Data.LastHistogramMeasure.BufferSize",
+                "type": 1
+            },
+            {
+                "address": "0x200007f8",
+                "name": "vl53l0x_dev.Data.LastHistogramMeasure.ErrorStatus",
+                "type": 1
+            },
+            {
+                "address": "0x200007f5",
+                "name": "vl53l0x_dev.Data.LastHistogramMeasure.FirstBin",
+                "type": 1
+            },
+            {
+                "address": "0x20000794",
+                "name": "vl53l0x_dev.Data.LastHistogramMeasure.HistogramData[0]",
+                "type": 5
+            },
+            {
+                "address": "0x200007f4",
+                "name": "vl53l0x_dev.Data.LastHistogramMeasure.HistogramType",
+                "type": 1
+            },
+            {
+                "address": "0x200007f7",
+                "name": "vl53l0x_dev.Data.LastHistogramMeasure.NumberOfBins",
+                "type": 1
+            },
+            {
+                "address": "0x20000788",
+                "name": "vl53l0x_dev.Data.LastRangeMeasure.AmbientRateRtnMegaCps",
+                "type": 5
+            },
+            {
+                "address": "0x2000078c",
+                "name": "vl53l0x_dev.Data.LastRangeMeasure.EffectiveSpadRtnCount",
+                "type": 3
+            },
+            {
+                "address": "0x2000077c",
+                "name": "vl53l0x_dev.Data.LastRangeMeasure.MeasurementTimeUsec",
+                "type": 5
+            },
+            {
+                "address": "0x20000782",
+                "name": "vl53l0x_dev.Data.LastRangeMeasure.RangeDMaxMilliMeter",
+                "type": 3
+            },
+            {
+                "address": "0x2000078f",
+                "name": "vl53l0x_dev.Data.LastRangeMeasure.RangeFractionalPart",
+                "type": 1
+            },
+            {
+                "address": "0x20000780",
+                "name": "vl53l0x_dev.Data.LastRangeMeasure.RangeMilliMeter",
+                "type": 3
+            },
+            {
+                "address": "0x20000790",
+                "name": "vl53l0x_dev.Data.LastRangeMeasure.RangeStatus",
+                "type": 1
+            },
+            {
+                "address": "0x20000784",
+                "name": "vl53l0x_dev.Data.LastRangeMeasure.SignalRateRtnMegaCps",
+                "type": 5
+            },
+            {
+                "address": "0x20000778",
+                "name": "vl53l0x_dev.Data.LastRangeMeasure.TimeStamp",
+                "type": 5
+            },
+            {
+                "address": "0x2000078e",
+                "name": "vl53l0x_dev.Data.LastRangeMeasure.ZoneId",
+                "type": 1
+            },
+            {
+                "address": "0x20000870",
+                "name": "vl53l0x_dev.Data.LastSignalRefMcps",
+                "type": 5
+            },
+            {
+                "address": "0x2000087a",
+                "name": "vl53l0x_dev.Data.LinearityCorrectiveGain",
+                "type": 3
+            },
+            {
+                "address": "0x2000085a",
+                "name": "vl53l0x_dev.Data.PalState",
+                "type": 1
+            },
+            {
+                "address": "0x20000734",
+                "name": "vl53l0x_dev.Data.Part2PartOffsetAdjustmentNVMMicroMeter",
+                "type": 6
+            },
+            {
+                "address": "0x20000730",
+                "name": "vl53l0x_dev.Data.Part2PartOffsetNVMMicroMeter",
+                "type": 6
+            },
+            {
+                "address": "0x2000085b",
+                "name": "vl53l0x_dev.Data.PowerMode",
+                "type": 1
+            },
+            {
+                "address": "0x20000874",
+                "name": "vl53l0x_dev.Data.pTuningSettingsPointer",
+                "type": 5
+            },
+            {
+                "address": "0x20000859",
+                "name": "vl53l0x_dev.Data.RangeFractionalEnable",
+                "type": 1
+            },
+            {
+                "address": "0x20000858",
+                "name": "vl53l0x_dev.Data.SequenceConfig",
+                "type": 1
+            },
+            {
+                "address": "0x20000860",
+                "name": "vl53l0x_dev.Data.SigmaEstEffAmbWidth",
+                "type": 3
+            },
+            {
+                "address": "0x2000085e",
+                "name": "vl53l0x_dev.Data.SigmaEstEffPulseWidth",
+                "type": 3
+            },
+            {
+                "address": "0x20000868",
+                "name": "vl53l0x_dev.Data.SigmaEstimate",
+                "type": 5
+            },
+            {
+                "address": "0x2000085c",
+                "name": "vl53l0x_dev.Data.SigmaEstRefArray",
+                "type": 3
+            },
+            {
+                "address": "0x2000086c",
+                "name": "vl53l0x_dev.Data.SignalEstimate",
+                "type": 5
+            },
+            {
+                "address": "0x20000852",
+                "name": "vl53l0x_dev.Data.SpadData.RefGoodSpadMap[0]",
+                "type": 1
+            },
+            {
+                "address": "0x2000084c",
+                "name": "vl53l0x_dev.Data.SpadData.RefSpadEnables[0]",
+                "type": 1
+            },
+            {
+                "address": "0x20000862",
+                "name": "vl53l0x_dev.Data.StopVariable",
+                "type": 1
+            },
+            {
+                "address": "0x20000864",
+                "name": "vl53l0x_dev.Data.targetRefRate",
+                "type": 3
+            },
+            {
+                "address": "0x20000878",
+                "name": "vl53l0x_dev.Data.UseInternalTuningSettings",
+                "type": 1
+            },
+            {
+                "address": "0x20000889",
+                "name": "vl53l0x_dev.DevLetter",
+                "type": 2
+            },
+            {
+                "address": "0x200008b0",
+                "name": "vl53l0x_dev.EffectiveSpadRtnCount",
+                "type": 3
+            },
+            {
+                "address": "0x20000894",
+                "name": "vl53l0x_dev.Enabled",
+                "type": 6
+            },
+            {
+                "address": "0x20000888",
+                "name": "vl53l0x_dev.I2cDevAddr",
+                "type": 1
+            },
+            {
+                "address": "0x20000884",
+                "name": "vl53l0x_dev.I2cHandle",
+                "type": 5
+            },
+            {
+                "address": "0x2000088c",
+                "name": "vl53l0x_dev.Id",
+                "type": 6
+            },
+            {
+                "address": "0x200008a4",
+                "name": "vl53l0x_dev.LeakyFirst",
+                "type": 6
+            },
+            {
+                "address": "0x200008a0",
+                "name": "vl53l0x_dev.LeakyRange",
+                "type": 6
+            },
+            {
+                "address": "0x20000890",
+                "name": "vl53l0x_dev.Present",
+                "type": 6
+            },
+            {
+                "address": "0x200008a9",
+                "name": "vl53l0x_dev.PreviousRangeStatus",
+                "type": 1
+            },
+            {
+                "address": "0x200008a8",
+                "name": "vl53l0x_dev.RangeStatus",
+                "type": 1
+            },
+            {
+                "address": "0x20000898",
+                "name": "vl53l0x_dev.Ready",
+                "type": 6
+            },
+            {
+                "address": "0x200008ac",
+                "name": "vl53l0x_dev.SignalRateRtnMegaCps",
+                "type": 5
+            },
+            {
+                "address": "0x200008b4",
+                "name": "vl53l0x_dev.StartTime",
+                "type": 5
+            },
+            {
+                "address": "0x2000044e",
+                "name": "VL53L0XDevs[0].comms_speed_khz",
+                "type": 3
+            },
+            {
+                "address": "0x2000044c",
+                "name": "VL53L0XDevs[0].comms_type",
+                "type": 1
+            },
+            {
+                "address": "0x200002e8",
+                "name": "VL53L0XDevs[0].Data.CurrentParameters.DeviceMode",
+                "type": 1
+            },
+            {
+                "address": "0x200002e9",
+                "name": "VL53L0XDevs[0].Data.CurrentParameters.HistogramMode",
+                "type": 1
+            },
+            {
+                "address": "0x200002f0",
+                "name": "VL53L0XDevs[0].Data.CurrentParameters.InterMeasurementPeriodMilliSeconds",
+                "type": 5
+            },
+            {
+                "address": "0x20000300",
+                "name": "VL53L0XDevs[0].Data.CurrentParameters.LimitChecksEnable[0]",
+                "type": 1
+            },
+            {
+                "address": "0x20000306",
+                "name": "VL53L0XDevs[0].Data.CurrentParameters.LimitChecksStatus[0]",
+                "type": 1
+            },
+            {
+                "address": "0x2000030c",
+                "name": "VL53L0XDevs[0].Data.CurrentParameters.LimitChecksValue[0]",
+                "type": 5
+            },
+            {
+                "address": "0x200002ec",
+                "name": "VL53L0XDevs[0].Data.CurrentParameters.MeasurementTimingBudgetMicroSeconds",
+                "type": 5
+            },
+            {
+                "address": "0x200002fc",
+                "name": "VL53L0XDevs[0].Data.CurrentParameters.RangeOffsetMicroMeters",
+                "type": 6
+            },
+            {
+                "address": "0x20000324",
+                "name": "VL53L0XDevs[0].Data.CurrentParameters.WrapAroundCheckEnable",
+                "type": 1
+            },
+            {
+                "address": "0x200002f4",
+                "name": "VL53L0XDevs[0].Data.CurrentParameters.XTalkCompensationEnable",
+                "type": 1
+            },
+            {
+                "address": "0x200002f6",
+                "name": "VL53L0XDevs[0].Data.CurrentParameters.XTalkCompensationRangeMilliMeter",
+                "type": 3
+            },
+            {
+                "address": "0x200002f8",
+                "name": "VL53L0XDevs[0].Data.CurrentParameters.XTalkCompensationRateMegaCps",
+                "type": 5
+            },
+            {
+                "address": "0x200003b4",
+                "name": "VL53L0XDevs[0].Data.DeviceSpecificParameters.FinalRangeTimeoutMicroSecs",
+                "type": 5
+            },
+            {
+                "address": "0x200003b8",
+                "name": "VL53L0XDevs[0].Data.DeviceSpecificParameters.FinalRangeVcselPulsePeriod",
+                "type": 1
+            },
+            {
+                "address": "0x200003b0",
+                "name": "VL53L0XDevs[0].Data.DeviceSpecificParameters.LastEncodedTimeout",
+                "type": 3
+            },
+            {
+                "address": "0x200003c9",
+                "name": "VL53L0XDevs[0].Data.DeviceSpecificParameters.ModuleId",
+                "type": 1
+            },
+            {
+                "address": "0x200003ac",
+                "name": "VL53L0XDevs[0].Data.DeviceSpecificParameters.OscFrequencyMHz",
+                "type": 5
+            },
+            {
+                "address": "0x200003f4",
+                "name": "VL53L0XDevs[0].Data.DeviceSpecificParameters.PartUIDLower",
+                "type": 5
+            },
+            {
+                "address": "0x200003f0",
+                "name": "VL53L0XDevs[0].Data.DeviceSpecificParameters.PartUIDUpper",
+                "type": 5
+            },
+            {
+                "address": "0x200003b2",
+                "name": "VL53L0XDevs[0].Data.DeviceSpecificParameters.Pin0GpioFunctionality",
+                "type": 1
+            },
+            {
+                "address": "0x200003bc",
+                "name": "VL53L0XDevs[0].Data.DeviceSpecificParameters.PreRangeTimeoutMicroSecs",
+                "type": 5
+            },
+            {
+                "address": "0x200003c0",
+                "name": "VL53L0XDevs[0].Data.DeviceSpecificParameters.PreRangeVcselPulsePeriod",
+                "type": 1
+            },
+            {
+                "address": "0x200003cb",
+                "name": "VL53L0XDevs[0].Data.DeviceSpecificParameters.ProductId[0]",
+                "type": 2
+            },
+            {
+                "address": "0x200003c8",
+                "name": "VL53L0XDevs[0].Data.DeviceSpecificParameters.ReadDataFromDeviceDone",
+                "type": 1
+            },
+            {
+                "address": "0x200003eb",
+                "name": "VL53L0XDevs[0].Data.DeviceSpecificParameters.ReferenceSpadCount",
+                "type": 1
+            },
+            {
+                "address": "0x200003ec",
+                "name": "VL53L0XDevs[0].Data.DeviceSpecificParameters.ReferenceSpadType",
+                "type": 1
+            },
+            {
+                "address": "0x200003ed",
+                "name": "VL53L0XDevs[0].Data.DeviceSpecificParameters.RefSpadsInitialised",
+                "type": 1
+            },
+            {
+                "address": "0x200003ca",
+                "name": "VL53L0XDevs[0].Data.DeviceSpecificParameters.Revision",
+                "type": 1
+            },
+            {
+                "address": "0x200003c6",
+                "name": "VL53L0XDevs[0].Data.DeviceSpecificParameters.SigmaEstEffAmbWidth",
+                "type": 3
+            },
+            {
+                "address": "0x200003c4",
+                "name": "VL53L0XDevs[0].Data.DeviceSpecificParameters.SigmaEstEffPulseWidth",
+                "type": 3
+            },
+            {
+                "address": "0x200003c2",
+                "name": "VL53L0XDevs[0].Data.DeviceSpecificParameters.SigmaEstRefArray",
+                "type": 3
+            },
+            {
+                "address": "0x200003f8",
+                "name": "VL53L0XDevs[0].Data.DeviceSpecificParameters.SignalRateMeasFixed400mm",
+                "type": 5
+            },
+            {
+                "address": "0x2000042c",
+                "name": "VL53L0XDevs[0].Data.DmaxCalRangeMilliMeter",
+                "type": 3
+            },
+            {
+                "address": "0x20000430",
+                "name": "VL53L0XDevs[0].Data.DmaxCalSignalRateRtnMegaCps",
+                "type": 5
+            },
+            {
+                "address": "0x200002d8",
+                "name": "VL53L0XDevs[0].Data.DMaxData.AmbTuningWindowFactor_K",
+                "type": 6
+            },
+            {
+                "address": "0x200002dc",
+                "name": "VL53L0XDevs[0].Data.DMaxData.RetSignalAt0mm",
+                "type": 6
+            },
+            {
+                "address": "0x200003a6",
+                "name": "VL53L0XDevs[0].Data.LastHistogramMeasure.BufferSize",
+                "type": 1
+            },
+            {
+                "address": "0x200003a8",
+                "name": "VL53L0XDevs[0].Data.LastHistogramMeasure.ErrorStatus",
+                "type": 1
+            },
+            {
+                "address": "0x200003a5",
+                "name": "VL53L0XDevs[0].Data.LastHistogramMeasure.FirstBin",
+                "type": 1
+            },
+            {
+                "address": "0x20000344",
+                "name": "VL53L0XDevs[0].Data.LastHistogramMeasure.HistogramData[0]",
+                "type": 5
+            },
+            {
+                "address": "0x200003a4",
+                "name": "VL53L0XDevs[0].Data.LastHistogramMeasure.HistogramType",
+                "type": 1
+            },
+            {
+                "address": "0x200003a7",
+                "name": "VL53L0XDevs[0].Data.LastHistogramMeasure.NumberOfBins",
+                "type": 1
+            },
+            {
+                "address": "0x20000338",
+                "name": "VL53L0XDevs[0].Data.LastRangeMeasure.AmbientRateRtnMegaCps",
+                "type": 5
+            },
+            {
+                "address": "0x2000033c",
+                "name": "VL53L0XDevs[0].Data.LastRangeMeasure.EffectiveSpadRtnCount",
+                "type": 3
+            },
+            {
+                "address": "0x2000032c",
+                "name": "VL53L0XDevs[0].Data.LastRangeMeasure.MeasurementTimeUsec",
+                "type": 5
+            },
+            {
+                "address": "0x20000332",
+                "name": "VL53L0XDevs[0].Data.LastRangeMeasure.RangeDMaxMilliMeter",
+                "type": 3
+            },
+            {
+                "address": "0x2000033f",
+                "name": "VL53L0XDevs[0].Data.LastRangeMeasure.RangeFractionalPart",
+                "type": 1
+            },
+            {
+                "address": "0x20000330",
+                "name": "VL53L0XDevs[0].Data.LastRangeMeasure.RangeMilliMeter",
+                "type": 3
+            },
+            {
+                "address": "0x20000340",
+                "name": "VL53L0XDevs[0].Data.LastRangeMeasure.RangeStatus",
+                "type": 1
+            },
+            {
+                "address": "0x20000334",
+                "name": "VL53L0XDevs[0].Data.LastRangeMeasure.SignalRateRtnMegaCps",
+                "type": 5
+            },
+            {
+                "address": "0x20000328",
+                "name": "VL53L0XDevs[0].Data.LastRangeMeasure.TimeStamp",
+                "type": 5
+            },
+            {
+                "address": "0x2000033e",
+                "name": "VL53L0XDevs[0].Data.LastRangeMeasure.ZoneId",
+                "type": 1
+            },
+            {
+                "address": "0x20000420",
+                "name": "VL53L0XDevs[0].Data.LastSignalRefMcps",
+                "type": 5
+            },
+            {
+                "address": "0x2000042a",
+                "name": "VL53L0XDevs[0].Data.LinearityCorrectiveGain",
+                "type": 3
+            },
+            {
+                "address": "0x2000040a",
+                "name": "VL53L0XDevs[0].Data.PalState",
+                "type": 1
+            },
+            {
+                "address": "0x200002e4",
+                "name": "VL53L0XDevs[0].Data.Part2PartOffsetAdjustmentNVMMicroMeter",
+                "type": 6
+            },
+            {
+                "address": "0x200002e0",
+                "name": "VL53L0XDevs[0].Data.Part2PartOffsetNVMMicroMeter",
+                "type": 6
+            },
+            {
+                "address": "0x2000040b",
+                "name": "VL53L0XDevs[0].Data.PowerMode",
+                "type": 1
+            },
+            {
+                "address": "0x20000424",
+                "name": "VL53L0XDevs[0].Data.pTuningSettingsPointer",
+                "type": 5
+            },
+            {
+                "address": "0x20000409",
+                "name": "VL53L0XDevs[0].Data.RangeFractionalEnable",
+                "type": 1
+            },
+            {
+                "address": "0x20000408",
+                "name": "VL53L0XDevs[0].Data.SequenceConfig",
+                "type": 1
+            },
+            {
+                "address": "0x20000410",
+                "name": "VL53L0XDevs[0].Data.SigmaEstEffAmbWidth",
+                "type": 3
+            },
+            {
+                "address": "0x2000040e",
+                "name": "VL53L0XDevs[0].Data.SigmaEstEffPulseWidth",
+                "type": 3
+            },
+            {
+                "address": "0x20000418",
+                "name": "VL53L0XDevs[0].Data.SigmaEstimate",
+                "type": 5
+            },
+            {
+                "address": "0x2000040c",
+                "name": "VL53L0XDevs[0].Data.SigmaEstRefArray",
+                "type": 3
+            },
+            {
+                "address": "0x2000041c",
+                "name": "VL53L0XDevs[0].Data.SignalEstimate",
+                "type": 5
+            },
+            {
+                "address": "0x20000402",
+                "name": "VL53L0XDevs[0].Data.SpadData.RefGoodSpadMap[0]",
+                "type": 1
+            },
+            {
+                "address": "0x200003fc",
+                "name": "VL53L0XDevs[0].Data.SpadData.RefSpadEnables[0]",
+                "type": 1
+            },
+            {
+                "address": "0x20000412",
+                "name": "VL53L0XDevs[0].Data.StopVariable",
+                "type": 1
+            },
+            {
+                "address": "0x20000414",
+                "name": "VL53L0XDevs[0].Data.targetRefRate",
+                "type": 3
+            },
+            {
+                "address": "0x20000428",
+                "name": "VL53L0XDevs[0].Data.UseInternalTuningSettings",
+                "type": 1
+            },
+            {
+                "address": "0x20000439",
+                "name": "VL53L0XDevs[0].DevLetter",
+                "type": 2
+            },
+            {
+                "address": "0x20000460",
+                "name": "VL53L0XDevs[0].EffectiveSpadRtnCount",
+                "type": 3
+            },
+            {
+                "address": "0x20000444",
+                "name": "VL53L0XDevs[0].Enabled",
+                "type": 6
+            },
+            {
+                "address": "0x20000438",
+                "name": "VL53L0XDevs[0].I2cDevAddr",
+                "type": 1
+            },
+            {
+                "address": "0x20000434",
+                "name": "VL53L0XDevs[0].I2cHandle",
+                "type": 5
+            },
+            {
+                "address": "0x2000043c",
+                "name": "VL53L0XDevs[0].Id",
+                "type": 6
+            },
+            {
+                "address": "0x20000454",
+                "name": "VL53L0XDevs[0].LeakyFirst",
+                "type": 6
+            },
+            {
+                "address": "0x20000450",
+                "name": "VL53L0XDevs[0].LeakyRange",
+                "type": 6
+            },
+            {
+                "address": "0x20000440",
+                "name": "VL53L0XDevs[0].Present",
+                "type": 6
+            },
+            {
+                "address": "0x20000459",
+                "name": "VL53L0XDevs[0].PreviousRangeStatus",
+                "type": 1
+            },
+            {
+                "address": "0x20000458",
+                "name": "VL53L0XDevs[0].RangeStatus",
+                "type": 1
+            },
+            {
+                "address": "0x20000448",
+                "name": "VL53L0XDevs[0].Ready",
+                "type": 6
+            },
+            {
+                "address": "0x2000045c",
+                "name": "VL53L0XDevs[0].SignalRateRtnMegaCps",
+                "type": 5
+            },
+            {
+                "address": "0x20000464",
+                "name": "VL53L0XDevs[0].StartTime",
+                "type": 5
+            },
+            {
+                "address": "0x20001840",
                 "name": "xActiveTimerList1.pxIndex",
                 "type": 5
             },
             {
-                "address": "0x20001498",
+                "address": "0x2000183c",
                 "name": "xActiveTimerList1.uxNumberOfItems",
                 "type": 5
             },
             {
-                "address": "0x200014a4",
+                "address": "0x20001848",
                 "name": "xActiveTimerList1.xListEnd.pxNext",
                 "type": 5
             },
             {
-                "address": "0x200014a8",
+                "address": "0x2000184c",
                 "name": "xActiveTimerList1.xListEnd.pxPrevious",
                 "type": 5
             },
             {
-                "address": "0x200014a0",
+                "address": "0x20001844",
                 "name": "xActiveTimerList1.xListEnd.xItemValue",
                 "type": 5
             },
             {
-                "address": "0x200014b0",
+                "address": "0x20001854",
                 "name": "xActiveTimerList2.pxIndex",
                 "type": 5
             },
             {
-                "address": "0x200014ac",
+                "address": "0x20001850",
                 "name": "xActiveTimerList2.uxNumberOfItems",
                 "type": 5
             },
             {
-                "address": "0x200014b8",
+                "address": "0x2000185c",
                 "name": "xActiveTimerList2.xListEnd.pxNext",
                 "type": 5
             },
             {
-                "address": "0x200014bc",
+                "address": "0x20001860",
                 "name": "xActiveTimerList2.xListEnd.pxPrevious",
                 "type": 5
             },
             {
-                "address": "0x200014b4",
+                "address": "0x20001858",
                 "name": "xActiveTimerList2.xListEnd.xItemValue",
                 "type": 5
             },
             {
-                "address": "0x200051e8",
+                "address": "0x2000558c",
                 "name": "xBlockAllocatedBit",
                 "type": 5
             },
             {
-                "address": "0x20001400",
+                "address": "0x200017a4",
                 "name": "xDelayedTaskList1.pxIndex",
                 "type": 5
             },
             {
-                "address": "0x200013fc",
+                "address": "0x200017a0",
                 "name": "xDelayedTaskList1.uxNumberOfItems",
                 "type": 5
             },
             {
-                "address": "0x20001408",
+                "address": "0x200017ac",
                 "name": "xDelayedTaskList1.xListEnd.pxNext",
                 "type": 5
             },
             {
-                "address": "0x2000140c",
+                "address": "0x200017b0",
                 "name": "xDelayedTaskList1.xListEnd.pxPrevious",
                 "type": 5
             },
             {
-                "address": "0x20001404",
+                "address": "0x200017a8",
                 "name": "xDelayedTaskList1.xListEnd.xItemValue",
                 "type": 5
             },
             {
-                "address": "0x20001414",
+                "address": "0x200017b8",
                 "name": "xDelayedTaskList2.pxIndex",
                 "type": 5
             },
             {
-                "address": "0x20001410",
+                "address": "0x200017b4",
                 "name": "xDelayedTaskList2.uxNumberOfItems",
                 "type": 5
             },
             {
-                "address": "0x2000141c",
+                "address": "0x200017c0",
                 "name": "xDelayedTaskList2.xListEnd.pxNext",
                 "type": 5
             },
             {
-                "address": "0x20001420",
+                "address": "0x200017c4",
                 "name": "xDelayedTaskList2.xListEnd.pxPrevious",
                 "type": 5
             },
             {
-                "address": "0x20001418",
+                "address": "0x200017bc",
                 "name": "xDelayedTaskList2.xListEnd.xItemValue",
                 "type": 5
             },
             {
-                "address": "0x200051d8",
+                "address": "0x2000557c",
                 "name": "xFreeBytesRemaining",
                 "type": 5
             },
             {
-                "address": "0x20001490",
+                "address": "0x20001834",
                 "name": "xIdleTaskHandle",
                 "type": 5
             },
             {
-                "address": "0x200051dc",
+                "address": "0x20005580",
                 "name": "xMinimumEverFreeBytesRemaining",
                 "type": 5
             },
             {
-                "address": "0x2000148c",
+                "address": "0x20001830",
                 "name": "xNextTaskUnblockTime",
                 "type": 5
             },
             {
-                "address": "0x200051e0",
+                "address": "0x20000b78",
+                "name": "XNUCLEO53L0A1_hi2c.Devaddress",
+                "type": 5
+            },
+            {
+                "address": "0x20000b74",
+                "name": "XNUCLEO53L0A1_hi2c.ErrorCode",
+                "type": 5
+            },
+            {
+                "address": "0x20000b84",
+                "name": "XNUCLEO53L0A1_hi2c.EventCount",
+                "type": 5
+            },
+            {
+                "address": "0x20000b6c",
+                "name": "XNUCLEO53L0A1_hi2c.hdmarx",
+                "type": 5
+            },
+            {
+                "address": "0x20000b68",
+                "name": "XNUCLEO53L0A1_hi2c.hdmatx",
+                "type": 5
+            },
+            {
+                "address": "0x20000b44",
+                "name": "XNUCLEO53L0A1_hi2c.Init.AddressingMode",
+                "type": 5
+            },
+            {
+                "address": "0x20000b38",
+                "name": "XNUCLEO53L0A1_hi2c.Init.ClockSpeed",
+                "type": 5
+            },
+            {
+                "address": "0x20000b48",
+                "name": "XNUCLEO53L0A1_hi2c.Init.DualAddressMode",
+                "type": 5
+            },
+            {
+                "address": "0x20000b3c",
+                "name": "XNUCLEO53L0A1_hi2c.Init.DutyCycle",
+                "type": 5
+            },
+            {
+                "address": "0x20000b50",
+                "name": "XNUCLEO53L0A1_hi2c.Init.GeneralCallMode",
+                "type": 5
+            },
+            {
+                "address": "0x20000b54",
+                "name": "XNUCLEO53L0A1_hi2c.Init.NoStretchMode",
+                "type": 5
+            },
+            {
+                "address": "0x20000b40",
+                "name": "XNUCLEO53L0A1_hi2c.Init.OwnAddress1",
+                "type": 5
+            },
+            {
+                "address": "0x20000b4c",
+                "name": "XNUCLEO53L0A1_hi2c.Init.OwnAddress2",
+                "type": 5
+            },
+            {
+                "address": "0x20000b34",
+                "name": "XNUCLEO53L0A1_hi2c.Instance",
+                "type": 5
+            },
+            {
+                "address": "0x20000b70",
+                "name": "XNUCLEO53L0A1_hi2c.Lock",
+                "type": 2
+            },
+            {
+                "address": "0x20000b7c",
+                "name": "XNUCLEO53L0A1_hi2c.Memaddress",
+                "type": 5
+            },
+            {
+                "address": "0x20000b80",
+                "name": "XNUCLEO53L0A1_hi2c.MemaddSize",
+                "type": 5
+            },
+            {
+                "address": "0x20000b72",
+                "name": "XNUCLEO53L0A1_hi2c.Mode",
+                "type": 2
+            },
+            {
+                "address": "0x20000b58",
+                "name": "XNUCLEO53L0A1_hi2c.pBuffPtr",
+                "type": 5
+            },
+            {
+                "address": "0x20000b64",
+                "name": "XNUCLEO53L0A1_hi2c.PreviousState",
+                "type": 5
+            },
+            {
+                "address": "0x20000b71",
+                "name": "XNUCLEO53L0A1_hi2c.State",
+                "type": 2
+            },
+            {
+                "address": "0x20000b5e",
+                "name": "XNUCLEO53L0A1_hi2c.XferCount",
+                "type": 3
+            },
+            {
+                "address": "0x20000b60",
+                "name": "XNUCLEO53L0A1_hi2c.XferOptions",
+                "type": 5
+            },
+            {
+                "address": "0x20000b5c",
+                "name": "XNUCLEO53L0A1_hi2c.XferSize",
+                "type": 3
+            },
+            {
+                "address": "0x20005584",
                 "name": "xNumberOfSuccessfulAllocations",
                 "type": 5
             },
             {
-                "address": "0x200051e4",
+                "address": "0x20005588",
                 "name": "xNumberOfSuccessfulFrees",
                 "type": 5
             },
             {
-                "address": "0x20001484",
+                "address": "0x20001828",
                 "name": "xNumOfOverflows",
                 "type": 6
             },
             {
-                "address": "0x2000147c",
+                "address": "0x20001820",
                 "name": "xPendedTicks",
                 "type": 5
             },
             {
-                "address": "0x20001430",
+                "address": "0x200017d4",
                 "name": "xPendingReadyList.pxIndex",
                 "type": 5
             },
             {
-                "address": "0x2000142c",
+                "address": "0x200017d0",
                 "name": "xPendingReadyList.uxNumberOfItems",
                 "type": 5
             },
             {
-                "address": "0x20001438",
+                "address": "0x200017dc",
                 "name": "xPendingReadyList.xListEnd.pxNext",
                 "type": 5
             },
             {
-                "address": "0x2000143c",
+                "address": "0x200017e0",
                 "name": "xPendingReadyList.xListEnd.pxPrevious",
                 "type": 5
             },
             {
-                "address": "0x20001434",
+                "address": "0x200017d8",
                 "name": "xPendingReadyList.xListEnd.xItemValue",
                 "type": 5
             },
             {
-                "address": "0x20000f58",
+                "address": "0x200012fc",
                 "name": "xQueueRegistry[0].pcQueueName",
                 "type": 5
             },
             {
-                "address": "0x20000f5c",
+                "address": "0x20001300",
                 "name": "xQueueRegistry[0].xHandle",
                 "type": 5
             },
             {
-                "address": "0x20001478",
+                "address": "0x2000181c",
                 "name": "xSchedulerRunning",
                 "type": 6
             },
             {
-                "address": "0x200051cc",
+                "address": "0x20005570",
                 "name": "xStart.pxNextFreeBlock",
                 "type": 5
             },
             {
-                "address": "0x200051d0",
+                "address": "0x20005574",
                 "name": "xStart.xBlockSize",
                 "type": 5
             },
             {
-                "address": "0x2000145c",
+                "address": "0x20001800",
                 "name": "xSuspendedTaskList.pxIndex",
                 "type": 5
             },
             {
-                "address": "0x20001458",
+                "address": "0x200017fc",
                 "name": "xSuspendedTaskList.uxNumberOfItems",
                 "type": 5
             },
             {
-                "address": "0x20001464",
+                "address": "0x20001808",
                 "name": "xSuspendedTaskList.xListEnd.pxNext",
                 "type": 5
             },
             {
-                "address": "0x20001468",
+                "address": "0x2000180c",
                 "name": "xSuspendedTaskList.xListEnd.pxPrevious",
                 "type": 5
             },
             {
-                "address": "0x20001460",
+                "address": "0x20001804",
                 "name": "xSuspendedTaskList.xListEnd.xItemValue",
                 "type": 5
             },
             {
-                "address": "0x20001444",
+                "address": "0x200017e8",
                 "name": "xTasksWaitingTermination.pxIndex",
                 "type": 5
             },
             {
-                "address": "0x20001440",
+                "address": "0x200017e4",
                 "name": "xTasksWaitingTermination.uxNumberOfItems",
                 "type": 5
             },
             {
-                "address": "0x2000144c",
+                "address": "0x200017f0",
                 "name": "xTasksWaitingTermination.xListEnd.pxNext",
                 "type": 5
             },
             {
-                "address": "0x20001450",
+                "address": "0x200017f4",
                 "name": "xTasksWaitingTermination.xListEnd.pxPrevious",
                 "type": 5
             },
             {
-                "address": "0x20001448",
+                "address": "0x200017ec",
                 "name": "xTasksWaitingTermination.xListEnd.xItemValue",
                 "type": 5
             },
             {
-                "address": "0x20001470",
+                "address": "0x20001814",
                 "name": "xTickCount",
                 "type": 5
             },
             {
-                "address": "0x200014c8",
+                "address": "0x2000186c",
                 "name": "xTimerQueue",
                 "type": 5
             },
             {
-                "address": "0x200014cc",
+                "address": "0x20001870",
                 "name": "xTimerTaskHandle",
                 "type": 5
             },
             {
-                "address": "0x20001480",
+                "address": "0x20001824",
                 "name": "xYieldPending",
                 "type": 6
             }
         ],
         "expand": false,
         "filename": "AMF.elf",
-        "exeModifiedTime": 1791385006048,
-        "configLastUpdate": 1791385023573
+        "exeModifiedTime": 1796727261282,
+        "configLastUpdate": 1796727278471
     },
     {
         "id": "7c30272248c369ad",
         "type": "serial-port",
         "name": "STM F411RE",
-        "serialport": "/dev/tty/test",
+        "serialport": "/dev/ttyACM0",
         "serialbaud": "115200",
         "databits": 8,
         "parity": "none",
@@ -2597,12 +3574,12 @@
         }
     },
     {
-        "id": "0bbcf93cfa952134",
+        "id": "ee1a26133fa00753",
         "type": "global-config",
         "env": [],
         "modules": {
-            "@stm32/node-red-contrib-stm32cubemonitor": "2.6.0",
-            "@flowfuse/node-red-dashboard": "1.31.0",
+            "@stm32/node-red-contrib-stm32cubemonitor": "2.8.2",
+            "@flowfuse/node-red-dashboard": "1.34.0",
             "node-red-dashboard": "3.6.6",
             "node-red-node-serialport": "2.0.3"
         }

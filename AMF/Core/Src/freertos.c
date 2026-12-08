@@ -74,17 +74,25 @@ VL53L0X_Dev_t vl53l0x_dev; 							// Handle du vl53l0x
 /* USER CODE END Variables */
 /* Definitions for boucle_courant */
 osThreadId_t boucle_courantHandle;
-const osThreadAttr_t boucle_courant_attributes = {.name = "boucle_courant",
-		.stack_size = 1200 * 4, .priority = (osPriority_t)osPriorityNormal, };
+const osThreadAttr_t boucle_courant_attributes = {
+  .name = "boucle_courant",
+  .stack_size = 1200 * 4,
+  .priority = (osPriority_t) osPriorityNormal,
+};
 /* Definitions for boucle_position */
 osThreadId_t boucle_positionHandle;
-const osThreadAttr_t boucle_position_attributes =
-		{.name = "boucle_position", .stack_size = 1200 * 4, .priority =
-				(osPriority_t)osPriorityAboveNormal, };
+const osThreadAttr_t boucle_position_attributes = {
+  .name = "boucle_position",
+  .stack_size = 1200 * 4,
+  .priority = (osPriority_t) osPriorityAboveNormal,
+};
 /* Definitions for test */
 osThreadId_t testHandle;
-const osThreadAttr_t test_attributes = {.name = "test", .stack_size = 1024 * 4,
-		.priority = (osPriority_t)osPriorityLow, };
+const osThreadAttr_t test_attributes = {
+  .name = "test",
+  .stack_size = 1024 * 4,
+  .priority = (osPriority_t) osPriorityLow,
+};
 
 /* Private function prototypes -----------------------------------------------*/
 /* USER CODE BEGIN FunctionPrototypes */
@@ -121,55 +129,53 @@ void vApplicationStackOverflowHook(xTaskHandle xTask, signed char *pcTaskName) {
 /* USER CODE END 4 */
 
 /**
- * @brief  FreeRTOS initialization
- * @param  None
- * @retval None
- */
+  * @brief  FreeRTOS initialization
+  * @param  None
+  * @retval None
+  */
 void MX_FREERTOS_Init(void) {
-	/* USER CODE BEGIN Init */
+  /* USER CODE BEGIN Init */
 
-	/* USER CODE END Init */
+  /* USER CODE END Init */
 
-	/* USER CODE BEGIN RTOS_MUTEX */
+  /* USER CODE BEGIN RTOS_MUTEX */
 	/* add mutexes, ... */
-	/* USER CODE END RTOS_MUTEX */
+  /* USER CODE END RTOS_MUTEX */
 
-	/* USER CODE BEGIN RTOS_SEMAPHORES */
+  /* USER CODE BEGIN RTOS_SEMAPHORES */
 	/* add semaphores, ... */
 
 	semaphore_courant = xSemaphoreCreateBinary();
 	semaphore_position = xSemaphoreCreateBinary();
 	semaphore_err = xSemaphoreCreateBinary();
 
-	/* USER CODE END RTOS_SEMAPHORES */
+  /* USER CODE END RTOS_SEMAPHORES */
 
-	/* USER CODE BEGIN RTOS_TIMERS */
+  /* USER CODE BEGIN RTOS_TIMERS */
 	/* start timers, add new ones, ... */
-	/* USER CODE END RTOS_TIMERS */
+  /* USER CODE END RTOS_TIMERS */
 
-	/* USER CODE BEGIN RTOS_QUEUES */
+  /* USER CODE BEGIN RTOS_QUEUES */
 	/* add queues, ... */
-	/* USER CODE END RTOS_QUEUES */
+  /* USER CODE END RTOS_QUEUES */
 
-	/* Create the thread(s) */
-	/* creation of boucle_courant */
-	boucle_courantHandle = osThreadNew(ctrl_courant, NULL,
-			&boucle_courant_attributes);
+  /* Create the thread(s) */
+  /* creation of boucle_courant */
+  boucle_courantHandle = osThreadNew(ctrl_courant, NULL, &boucle_courant_attributes);
 
-	/* creation of boucle_position */
-	boucle_positionHandle = osThreadNew(ctrl_position, NULL,
-			&boucle_position_attributes);
+  /* creation of boucle_position */
+  boucle_positionHandle = osThreadNew(ctrl_position, NULL, &boucle_position_attributes);
 
-	/* creation of test */
-	testHandle = osThreadNew(test_task, NULL, &test_attributes);
+  /* creation of test */
+  testHandle = osThreadNew(test_task, NULL, &test_attributes);
 
-	/* USER CODE BEGIN RTOS_THREADS */
+  /* USER CODE BEGIN RTOS_THREADS */
 	/* add threads, ... */
-	/* USER CODE END RTOS_THREADS */
+  /* USER CODE END RTOS_THREADS */
 
-	/* USER CODE BEGIN RTOS_EVENTS */
+  /* USER CODE BEGIN RTOS_EVENTS */
 	/* add events, ... */
-	/* USER CODE END RTOS_EVENTS */
+  /* USER CODE END RTOS_EVENTS */
 
 }
 
@@ -180,8 +186,9 @@ void MX_FREERTOS_Init(void) {
  * @retval None
  */
 /* USER CODE END Header_ctrl_courant */
-void ctrl_courant(void *argument) {
-	/* USER CODE BEGIN ctrl_courant */
+void ctrl_courant(void *argument)
+{
+  /* USER CODE BEGIN ctrl_courant */
 	float consigne_courant = 0;
 	float consigne_tension = 0;
 	duty = 0;
@@ -201,11 +208,9 @@ void ctrl_courant(void *argument) {
 		set_pwm_duty(duty);
 
 		// P = V * I * duty, car la tension va etre soit Vcc soit 0V parce on fait PWM duty = CCR / ARR
-		puissance = courant * tension_fil
-				* (float)__HAL_TIM_GET_COMPARE(&htim3, TIM_CHANNEL_1)
-				/ (float)__HAL_TIM_GET_AUTORELOAD(&htim3);
+		puissance = tension_fil * tension_fil * duty / R;
 	}
-	/* USER CODE END ctrl_courant */
+  /* USER CODE END ctrl_courant */
 }
 
 /* USER CODE BEGIN Header_ctrl_position */
@@ -215,8 +220,9 @@ void ctrl_courant(void *argument) {
  * @retval None
  */
 /* USER CODE END Header_ctrl_position */
-void ctrl_position(void *argument) {
-	/* USER CODE BEGIN ctrl_position */
+void ctrl_position(void *argument)
+{
+  /* USER CODE BEGIN ctrl_position */
 	VL53L0X_Error status;
 	uint8_t dataReady;
 
@@ -288,7 +294,7 @@ void ctrl_position(void *argument) {
 			}
 		}
 	}
-	/* USER CODE END ctrl_position */
+  /* USER CODE END ctrl_position */
 }
 
 /* USER CODE BEGIN Header_test_task */
@@ -298,8 +304,9 @@ void ctrl_position(void *argument) {
  * @retval None
  */
 /* USER CODE END Header_test_task */
-void test_task(void *argument) {
-	/* USER CODE BEGIN test_task */
+void test_task(void *argument)
+{
+  /* USER CODE BEGIN test_task */
 	vTaskDelay(portMAX_DELAY);
 	/* Infinite loop */
 	while (1) {
@@ -308,7 +315,7 @@ void test_task(void *argument) {
 		//n = snprintf(cadena, sizeof(cadena), "\r\n%s\r\n", messi);
 		//HAL_UART_Transmit(&huart2, (uint8_t *)messi, 2, 100);
 	}
-	/* USER CODE END test_task */
+  /* USER CODE END test_task */
 }
 
 /* Private application code --------------------------------------------------*/

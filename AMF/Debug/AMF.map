@@ -8195,130 +8195,130 @@ LOAD /home/juli/Programas/ST/STM32CubeIDE/plugins/com.st.stm32cube.ide.mcu.exter
                 0x08001738       0x98 ./Core/Src/freertos.o
                 0x08001738                MX_FREERTOS_Init
  .text.ctrl_courant
-                0x080017d0       0xd4 ./Core/Src/freertos.o
+                0x080017d0       0xb8 ./Core/Src/freertos.o
                 0x080017d0                ctrl_courant
  .text.ctrl_position
-                0x080018a4      0x168 ./Core/Src/freertos.o
-                0x080018a4                ctrl_position
+                0x08001888      0x168 ./Core/Src/freertos.o
+                0x08001888                ctrl_position
  .text.test_task
-                0x08001a0c       0x30 ./Core/Src/freertos.o
-                0x08001a0c                test_task
+                0x080019f0       0x30 ./Core/Src/freertos.o
+                0x080019f0                test_task
  .text.MX_GPIO_Init
-                0x08001a3c       0xa4 ./Core/Src/gpio.o
-                0x08001a3c                MX_GPIO_Init
+                0x08001a20       0xa4 ./Core/Src/gpio.o
+                0x08001a20                MX_GPIO_Init
  .text.MX_I2C1_Init
-                0x08001ae0       0x5c ./Core/Src/i2c.o
-                0x08001ae0                MX_I2C1_Init
+                0x08001ac4       0x5c ./Core/Src/i2c.o
+                0x08001ac4                MX_I2C1_Init
  .text.HAL_I2C_MspInit
-                0x08001b3c       0x90 ./Core/Src/i2c.o
-                0x08001b3c                HAL_I2C_MspInit
- .text.main     0x08001bcc       0x78 ./Core/Src/main.o
-                0x08001bcc                main
+                0x08001b20       0x90 ./Core/Src/i2c.o
+                0x08001b20                HAL_I2C_MspInit
+ .text.main     0x08001bb0       0x78 ./Core/Src/main.o
+                0x08001bb0                main
  .text.SystemClock_Config
-                0x08001c44       0xd0 ./Core/Src/main.o
-                0x08001c44                SystemClock_Config
+                0x08001c28       0xd0 ./Core/Src/main.o
+                0x08001c28                SystemClock_Config
  .text.HAL_TIM_PeriodElapsedCallback
-                0x08001d14       0x84 ./Core/Src/main.o
-                0x08001d14                HAL_TIM_PeriodElapsedCallback
+                0x08001cf8       0x84 ./Core/Src/main.o
+                0x08001cf8                HAL_TIM_PeriodElapsedCallback
  .text.Error_Handler
-                0x08001d98        0xc ./Core/Src/main.o
-                0x08001d98                Error_Handler
+                0x08001d7c        0xc ./Core/Src/main.o
+                0x08001d7c                Error_Handler
  .text.HAL_MspInit
-                0x08001da4       0x58 ./Core/Src/stm32f4xx_hal_msp.o
-                0x08001da4                HAL_MspInit
+                0x08001d88       0x58 ./Core/Src/stm32f4xx_hal_msp.o
+                0x08001d88                HAL_MspInit
  .text.HAL_InitTick
-                0x08001dfc       0xe4 ./Core/Src/stm32f4xx_hal_timebase_tim.o
-                0x08001dfc                HAL_InitTick
+                0x08001de0       0xe4 ./Core/Src/stm32f4xx_hal_timebase_tim.o
+                0x08001de0                HAL_InitTick
  .text.NMI_Handler
-                0x08001ee0        0x8 ./Core/Src/stm32f4xx_it.o
-                0x08001ee0                NMI_Handler
+                0x08001ec4        0x8 ./Core/Src/stm32f4xx_it.o
+                0x08001ec4                NMI_Handler
  .text.HardFault_Handler
-                0x08001ee8        0x8 ./Core/Src/stm32f4xx_it.o
-                0x08001ee8                HardFault_Handler
+                0x08001ecc        0x8 ./Core/Src/stm32f4xx_it.o
+                0x08001ecc                HardFault_Handler
  .text.MemManage_Handler
-                0x08001ef0        0x8 ./Core/Src/stm32f4xx_it.o
-                0x08001ef0                MemManage_Handler
+                0x08001ed4        0x8 ./Core/Src/stm32f4xx_it.o
+                0x08001ed4                MemManage_Handler
  .text.BusFault_Handler
-                0x08001ef8        0x8 ./Core/Src/stm32f4xx_it.o
-                0x08001ef8                BusFault_Handler
+                0x08001edc        0x8 ./Core/Src/stm32f4xx_it.o
+                0x08001edc                BusFault_Handler
  .text.UsageFault_Handler
-                0x08001f00        0x8 ./Core/Src/stm32f4xx_it.o
-                0x08001f00                UsageFault_Handler
+                0x08001ee4        0x8 ./Core/Src/stm32f4xx_it.o
+                0x08001ee4                UsageFault_Handler
  .text.DebugMon_Handler
-                0x08001f08        0xe ./Core/Src/stm32f4xx_it.o
-                0x08001f08                DebugMon_Handler
- *fill*         0x08001f16        0x2 
+                0x08001eec        0xe ./Core/Src/stm32f4xx_it.o
+                0x08001eec                DebugMon_Handler
+ *fill*         0x08001efa        0x2 
  .text.DMA1_Stream5_IRQHandler
-                0x08001f18       0x14 ./Core/Src/stm32f4xx_it.o
-                0x08001f18                DMA1_Stream5_IRQHandler
+                0x08001efc       0x14 ./Core/Src/stm32f4xx_it.o
+                0x08001efc                DMA1_Stream5_IRQHandler
  .text.ADC_IRQHandler
-                0x08001f2c       0x14 ./Core/Src/stm32f4xx_it.o
-                0x08001f2c                ADC_IRQHandler
+                0x08001f10       0x14 ./Core/Src/stm32f4xx_it.o
+                0x08001f10                ADC_IRQHandler
  .text.TIM1_TRG_COM_TIM11_IRQHandler
-                0x08001f40       0x14 ./Core/Src/stm32f4xx_it.o
-                0x08001f40                TIM1_TRG_COM_TIM11_IRQHandler
+                0x08001f24       0x14 ./Core/Src/stm32f4xx_it.o
+                0x08001f24                TIM1_TRG_COM_TIM11_IRQHandler
  .text.TIM2_IRQHandler
-                0x08001f54       0x14 ./Core/Src/stm32f4xx_it.o
-                0x08001f54                TIM2_IRQHandler
+                0x08001f38       0x14 ./Core/Src/stm32f4xx_it.o
+                0x08001f38                TIM2_IRQHandler
  .text.USART2_IRQHandler
-                0x08001f68       0x14 ./Core/Src/stm32f4xx_it.o
-                0x08001f68                USART2_IRQHandler
+                0x08001f4c       0x14 ./Core/Src/stm32f4xx_it.o
+                0x08001f4c                USART2_IRQHandler
  .text.TIM5_IRQHandler
-                0x08001f7c       0x14 ./Core/Src/stm32f4xx_it.o
-                0x08001f7c                TIM5_IRQHandler
+                0x08001f60       0x14 ./Core/Src/stm32f4xx_it.o
+                0x08001f60                TIM5_IRQHandler
  .text.DMA2_Stream0_IRQHandler
-                0x08001f90       0x14 ./Core/Src/stm32f4xx_it.o
-                0x08001f90                DMA2_Stream0_IRQHandler
- .text._getpid  0x08001fa4       0x10 ./Core/Src/syscalls.o
-                0x08001fa4                _getpid
- .text._kill    0x08001fb4       0x20 ./Core/Src/syscalls.o
-                0x08001fb4                _kill
- .text._exit    0x08001fd4       0x16 ./Core/Src/syscalls.o
-                0x08001fd4                _exit
- .text._read    0x08001fea       0x3a ./Core/Src/syscalls.o
-                0x08001fea                _read
- .text._write   0x08002024       0x38 ./Core/Src/syscalls.o
-                0x08002024                _write
- .text._close   0x0800205c       0x18 ./Core/Src/syscalls.o
-                0x0800205c                _close
- .text._fstat   0x08002074       0x20 ./Core/Src/syscalls.o
-                0x08002074                _fstat
- .text._isatty  0x08002094       0x16 ./Core/Src/syscalls.o
-                0x08002094                _isatty
- .text._lseek   0x080020aa       0x1a ./Core/Src/syscalls.o
-                0x080020aa                _lseek
- .text._sbrk    0x080020c4       0x6c ./Core/Src/sysmem.o
-                0x080020c4                _sbrk
+                0x08001f74       0x14 ./Core/Src/stm32f4xx_it.o
+                0x08001f74                DMA2_Stream0_IRQHandler
+ .text._getpid  0x08001f88       0x10 ./Core/Src/syscalls.o
+                0x08001f88                _getpid
+ .text._kill    0x08001f98       0x20 ./Core/Src/syscalls.o
+                0x08001f98                _kill
+ .text._exit    0x08001fb8       0x16 ./Core/Src/syscalls.o
+                0x08001fb8                _exit
+ .text._read    0x08001fce       0x3a ./Core/Src/syscalls.o
+                0x08001fce                _read
+ .text._write   0x08002008       0x38 ./Core/Src/syscalls.o
+                0x08002008                _write
+ .text._close   0x08002040       0x18 ./Core/Src/syscalls.o
+                0x08002040                _close
+ .text._fstat   0x08002058       0x20 ./Core/Src/syscalls.o
+                0x08002058                _fstat
+ .text._isatty  0x08002078       0x16 ./Core/Src/syscalls.o
+                0x08002078                _isatty
+ .text._lseek   0x0800208e       0x1a ./Core/Src/syscalls.o
+                0x0800208e                _lseek
+ .text._sbrk    0x080020a8       0x6c ./Core/Src/sysmem.o
+                0x080020a8                _sbrk
  .text.SystemInit
-                0x08002130       0x24 ./Core/Src/system_stm32f4xx.o
-                0x08002130                SystemInit
+                0x08002114       0x24 ./Core/Src/system_stm32f4xx.o
+                0x08002114                SystemInit
  .text.MX_TIM2_Init
-                0x08002154       0x9c ./Core/Src/tim.o
-                0x08002154                MX_TIM2_Init
+                0x08002138       0x9c ./Core/Src/tim.o
+                0x08002138                MX_TIM2_Init
  .text.MX_TIM3_Init
-                0x080021f0       0xec ./Core/Src/tim.o
-                0x080021f0                MX_TIM3_Init
+                0x080021d4       0xec ./Core/Src/tim.o
+                0x080021d4                MX_TIM3_Init
  .text.MX_TIM5_Init
-                0x080022dc       0x9c ./Core/Src/tim.o
-                0x080022dc                MX_TIM5_Init
+                0x080022c0       0x9c ./Core/Src/tim.o
+                0x080022c0                MX_TIM5_Init
  .text.HAL_TIM_Base_MspInit
-                0x08002378       0xb4 ./Core/Src/tim.o
-                0x08002378                HAL_TIM_Base_MspInit
+                0x0800235c       0xb4 ./Core/Src/tim.o
+                0x0800235c                HAL_TIM_Base_MspInit
  .text.HAL_TIM_MspPostInit
-                0x0800242c       0x74 ./Core/Src/tim.o
-                0x0800242c                HAL_TIM_MspPostInit
+                0x08002410       0x74 ./Core/Src/tim.o
+                0x08002410                HAL_TIM_MspPostInit
  .text.MX_USART2_UART_Init
-                0x080024a0       0x54 ./Core/Src/usart.o
-                0x080024a0                MX_USART2_UART_Init
+                0x08002484       0x54 ./Core/Src/usart.o
+                0x08002484                MX_USART2_UART_Init
  .text.HAL_UART_MspInit
-                0x080024f4      0x104 ./Core/Src/usart.o
-                0x080024f4                HAL_UART_MspInit
+                0x080024d8      0x104 ./Core/Src/usart.o
+                0x080024d8                HAL_UART_MspInit
  .text.uart_receive_dma
-                0x080025f8       0x30 ./Core/Src/usart.o
-                0x080025f8                uart_receive_dma
+                0x080025dc       0x30 ./Core/Src/usart.o
+                0x080025dc                uart_receive_dma
  .text.HAL_UARTEx_RxEventCallback
-                0x08002628      0x250 ./Core/Src/usart.o
-                0x08002628                HAL_UARTEx_RxEventCallback
+                0x0800260c      0x26c ./Core/Src/usart.o
+                0x0800260c                HAL_UARTEx_RxEventCallback
  .text.Reset_Handler
                 0x08002878       0x50 ./Core/Startup/startup_stm32f411retx.o
                 0x08002878                Reset_Handler
@@ -10041,45 +10041,45 @@ LOAD /home/juli/Programas/ST/STM32CubeIDE/plugins/com.st.stm32cube.ide.mcu.exter
 LOAD /home/juli/Programas/ST/STM32CubeIDE/plugins/com.st.stm32cube.ide.mcu.externaltools.gnu-tools-for-stm32.14.3.rel1.linux64_1.0.100.202602081740/tools/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libm.a
 LOAD /home/juli/Programas/ST/STM32CubeIDE/plugins/com.st.stm32cube.ide.mcu.externaltools.gnu-tools-for-stm32.14.3.rel1.linux64_1.0.100.202602081740/tools/bin/../lib/gcc/arm-none-eabi/14.3.1/thumb/v7e-m+fp/hard/libgcc.a
 
-.debug_info     0x00000000    0x2bc93
+.debug_info     0x00000000    0x2bcca
  .debug_info    0x00000000      0xbf4 ./Core/Src/adc.o
  .debug_info    0x00000bf4     0x170e ./Core/Src/controle.o
  .debug_info    0x00002302      0x46c ./Core/Src/dma.o
- .debug_info    0x0000276e     0x1a0d ./Core/Src/freertos.o
- .debug_info    0x0000417b      0x425 ./Core/Src/gpio.o
- .debug_info    0x000045a0      0x9b3 ./Core/Src/i2c.o
- .debug_info    0x00004f53      0xf1e ./Core/Src/main.o
- .debug_info    0x00005e71      0x45d ./Core/Src/stm32f4xx_hal_msp.o
- .debug_info    0x000062ce      0xb75 ./Core/Src/stm32f4xx_hal_timebase_tim.o
- .debug_info    0x00006e43      0xc63 ./Core/Src/stm32f4xx_it.o
- .debug_info    0x00007aa6      0x6a3 ./Core/Src/syscalls.o
- .debug_info    0x00008149      0x168 ./Core/Src/sysmem.o
- .debug_info    0x000082b1      0x53e ./Core/Src/system_stm32f4xx.o
- .debug_info    0x000087ef      0xebf ./Core/Src/tim.o
- .debug_info    0x000096ae     0x1097 ./Core/Src/usart.o
- .debug_info    0x0000a745       0x30 ./Core/Startup/startup_stm32f411retx.o
- .debug_info    0x0000a775     0x3554 ./Drivers/BSP/Components/vl53l0x/vl53l0x_api.o
- .debug_info    0x0000dcc9     0x1d15 ./Drivers/BSP/Components/vl53l0x/vl53l0x_api_calibration.o
- .debug_info    0x0000f9de     0x21d7 ./Drivers/BSP/Components/vl53l0x/vl53l0x_api_core.o
- .debug_info    0x00011bb5     0x1af6 ./Drivers/BSP/NUCLEO-F411RE/vl53l0x_platform.o
- .debug_info    0x000136ab      0x8c4 ./Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal.o
- .debug_info    0x00013f6f      0xce0 ./Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_adc.o
- .debug_info    0x00014c4f      0xb65 ./Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_adc_ex.o
- .debug_info    0x000157b4      0xcfc ./Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_cortex.o
- .debug_info    0x000164b0      0x8e6 ./Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_dma.o
- .debug_info    0x00016d96      0x6f9 ./Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_gpio.o
- .debug_info    0x0001748f     0x2426 ./Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_i2c.o
- .debug_info    0x000198b5      0x904 ./Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_rcc.o
- .debug_info    0x0001a1b9     0x2996 ./Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_tim.o
- .debug_info    0x0001cb4f     0x14d4 ./Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_tim_ex.o
- .debug_info    0x0001e023     0x2f56 ./Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_uart.o
- .debug_info    0x00020f79     0x40e0 ./Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS_V2/cmsis_os2.o
- .debug_info    0x00025059      0x2af ./Middlewares/Third_Party/FreeRTOS/Source/list.o
- .debug_info    0x00025308     0x1b79 ./Middlewares/Third_Party/FreeRTOS/Source/queue.o
- .debug_info    0x00026e81     0x290f ./Middlewares/Third_Party/FreeRTOS/Source/tasks.o
- .debug_info    0x00029790     0x1b50 ./Middlewares/Third_Party/FreeRTOS/Source/timers.o
- .debug_info    0x0002b2e0      0x4de ./Middlewares/Third_Party/FreeRTOS/Source/portable/GCC/ARM_CM4F/port.o
- .debug_info    0x0002b7be      0x4d5 ./Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.o
+ .debug_info    0x0000276e     0x1a15 ./Core/Src/freertos.o
+ .debug_info    0x00004183      0x425 ./Core/Src/gpio.o
+ .debug_info    0x000045a8      0x9b3 ./Core/Src/i2c.o
+ .debug_info    0x00004f5b      0xf1e ./Core/Src/main.o
+ .debug_info    0x00005e79      0x45d ./Core/Src/stm32f4xx_hal_msp.o
+ .debug_info    0x000062d6      0xb75 ./Core/Src/stm32f4xx_hal_timebase_tim.o
+ .debug_info    0x00006e4b      0xc63 ./Core/Src/stm32f4xx_it.o
+ .debug_info    0x00007aae      0x6a3 ./Core/Src/syscalls.o
+ .debug_info    0x00008151      0x168 ./Core/Src/sysmem.o
+ .debug_info    0x000082b9      0x53e ./Core/Src/system_stm32f4xx.o
+ .debug_info    0x000087f7      0xebf ./Core/Src/tim.o
+ .debug_info    0x000096b6     0x10c6 ./Core/Src/usart.o
+ .debug_info    0x0000a77c       0x30 ./Core/Startup/startup_stm32f411retx.o
+ .debug_info    0x0000a7ac     0x3554 ./Drivers/BSP/Components/vl53l0x/vl53l0x_api.o
+ .debug_info    0x0000dd00     0x1d15 ./Drivers/BSP/Components/vl53l0x/vl53l0x_api_calibration.o
+ .debug_info    0x0000fa15     0x21d7 ./Drivers/BSP/Components/vl53l0x/vl53l0x_api_core.o
+ .debug_info    0x00011bec     0x1af6 ./Drivers/BSP/NUCLEO-F411RE/vl53l0x_platform.o
+ .debug_info    0x000136e2      0x8c4 ./Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal.o
+ .debug_info    0x00013fa6      0xce0 ./Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_adc.o
+ .debug_info    0x00014c86      0xb65 ./Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_adc_ex.o
+ .debug_info    0x000157eb      0xcfc ./Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_cortex.o
+ .debug_info    0x000164e7      0x8e6 ./Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_dma.o
+ .debug_info    0x00016dcd      0x6f9 ./Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_gpio.o
+ .debug_info    0x000174c6     0x2426 ./Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_i2c.o
+ .debug_info    0x000198ec      0x904 ./Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_rcc.o
+ .debug_info    0x0001a1f0     0x2996 ./Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_tim.o
+ .debug_info    0x0001cb86     0x14d4 ./Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_tim_ex.o
+ .debug_info    0x0001e05a     0x2f56 ./Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_uart.o
+ .debug_info    0x00020fb0     0x40e0 ./Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS_V2/cmsis_os2.o
+ .debug_info    0x00025090      0x2af ./Middlewares/Third_Party/FreeRTOS/Source/list.o
+ .debug_info    0x0002533f     0x1b79 ./Middlewares/Third_Party/FreeRTOS/Source/queue.o
+ .debug_info    0x00026eb8     0x290f ./Middlewares/Third_Party/FreeRTOS/Source/tasks.o
+ .debug_info    0x000297c7     0x1b50 ./Middlewares/Third_Party/FreeRTOS/Source/timers.o
+ .debug_info    0x0002b317      0x4de ./Middlewares/Third_Party/FreeRTOS/Source/portable/GCC/ARM_CM4F/port.o
+ .debug_info    0x0002b7f5      0x4d5 ./Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.o
 
 .debug_abbrev   0x00000000     0x58e1
  .debug_abbrev  0x00000000      0x223 ./Core/Src/adc.o
@@ -10454,45 +10454,45 @@ LOAD /home/juli/Programas/ST/STM32CubeIDE/plugins/com.st.stm32cube.ide.mcu.exter
  .debug_macro   0x0001ebbe      0x246 ./Middlewares/Third_Party/FreeRTOS/Source/portable/GCC/ARM_CM4F/port.o
  .debug_macro   0x0001ee04      0x1c0 ./Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.o
 
-.debug_line     0x00000000    0x28067
+.debug_line     0x00000000    0x2806b
  .debug_line    0x00000000      0xa47 ./Core/Src/adc.o
  .debug_line    0x00000a47      0xcbc ./Core/Src/controle.o
  .debug_line    0x00001703      0x97d ./Core/Src/dma.o
- .debug_line    0x00002080      0xd06 ./Core/Src/freertos.o
- .debug_line    0x00002d86      0x98d ./Core/Src/gpio.o
- .debug_line    0x00003713      0x9ec ./Core/Src/i2c.o
- .debug_line    0x000040ff      0xad0 ./Core/Src/main.o
- .debug_line    0x00004bcf      0x97f ./Core/Src/stm32f4xx_hal_msp.o
- .debug_line    0x0000554e      0x79b ./Core/Src/stm32f4xx_hal_timebase_tim.o
- .debug_line    0x00005ce9      0xa97 ./Core/Src/stm32f4xx_it.o
- .debug_line    0x00006780      0x818 ./Core/Src/syscalls.o
- .debug_line    0x00006f98      0x4f4 ./Core/Src/sysmem.o
- .debug_line    0x0000748c      0x7a5 ./Core/Src/system_stm32f4xx.o
- .debug_line    0x00007c31      0xb4e ./Core/Src/tim.o
- .debug_line    0x0000877f      0xc7c ./Core/Src/usart.o
- .debug_line    0x000093fb       0x7a ./Core/Startup/startup_stm32f411retx.o
- .debug_line    0x00009475     0x204f ./Drivers/BSP/Components/vl53l0x/vl53l0x_api.o
- .debug_line    0x0000b4c4     0x13da ./Drivers/BSP/Components/vl53l0x/vl53l0x_api_calibration.o
- .debug_line    0x0000c89e     0x1b8c ./Drivers/BSP/Components/vl53l0x/vl53l0x_api_core.o
- .debug_line    0x0000e42a      0xed5 ./Drivers/BSP/NUCLEO-F411RE/vl53l0x_platform.o
- .debug_line    0x0000f2ff      0xa24 ./Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal.o
- .debug_line    0x0000fd23     0x1178 ./Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_adc.o
- .debug_line    0x00010e9b      0xe6c ./Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_adc_ex.o
- .debug_line    0x00011d07      0xcf1 ./Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_cortex.o
- .debug_line    0x000129f8      0xf8d ./Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_dma.o
- .debug_line    0x00013985      0xb3a ./Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_gpio.o
- .debug_line    0x000144bf     0x3ace ./Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_i2c.o
- .debug_line    0x00017f8d      0xe30 ./Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_rcc.o
- .debug_line    0x00018dbd     0x3566 ./Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_tim.o
- .debug_line    0x0001c323     0x191c ./Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_tim_ex.o
- .debug_line    0x0001dc3f     0x2569 ./Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_uart.o
- .debug_line    0x000201a8     0x252f ./Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS_V2/cmsis_os2.o
- .debug_line    0x000226d7      0x703 ./Middlewares/Third_Party/FreeRTOS/Source/list.o
- .debug_line    0x00022dda     0x1697 ./Middlewares/Third_Party/FreeRTOS/Source/queue.o
- .debug_line    0x00024471     0x1cb7 ./Middlewares/Third_Party/FreeRTOS/Source/tasks.o
- .debug_line    0x00026128      0xd71 ./Middlewares/Third_Party/FreeRTOS/Source/timers.o
- .debug_line    0x00026e99      0x8b4 ./Middlewares/Third_Party/FreeRTOS/Source/portable/GCC/ARM_CM4F/port.o
- .debug_line    0x0002774d      0x91a ./Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.o
+ .debug_line    0x00002080      0xd02 ./Core/Src/freertos.o
+ .debug_line    0x00002d82      0x98d ./Core/Src/gpio.o
+ .debug_line    0x0000370f      0x9ec ./Core/Src/i2c.o
+ .debug_line    0x000040fb      0xad0 ./Core/Src/main.o
+ .debug_line    0x00004bcb      0x97f ./Core/Src/stm32f4xx_hal_msp.o
+ .debug_line    0x0000554a      0x79b ./Core/Src/stm32f4xx_hal_timebase_tim.o
+ .debug_line    0x00005ce5      0xa97 ./Core/Src/stm32f4xx_it.o
+ .debug_line    0x0000677c      0x818 ./Core/Src/syscalls.o
+ .debug_line    0x00006f94      0x4f4 ./Core/Src/sysmem.o
+ .debug_line    0x00007488      0x7a5 ./Core/Src/system_stm32f4xx.o
+ .debug_line    0x00007c2d      0xb4e ./Core/Src/tim.o
+ .debug_line    0x0000877b      0xc84 ./Core/Src/usart.o
+ .debug_line    0x000093ff       0x7a ./Core/Startup/startup_stm32f411retx.o
+ .debug_line    0x00009479     0x204f ./Drivers/BSP/Components/vl53l0x/vl53l0x_api.o
+ .debug_line    0x0000b4c8     0x13da ./Drivers/BSP/Components/vl53l0x/vl53l0x_api_calibration.o
+ .debug_line    0x0000c8a2     0x1b8c ./Drivers/BSP/Components/vl53l0x/vl53l0x_api_core.o
+ .debug_line    0x0000e42e      0xed5 ./Drivers/BSP/NUCLEO-F411RE/vl53l0x_platform.o
+ .debug_line    0x0000f303      0xa24 ./Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal.o
+ .debug_line    0x0000fd27     0x1178 ./Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_adc.o
+ .debug_line    0x00010e9f      0xe6c ./Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_adc_ex.o
+ .debug_line    0x00011d0b      0xcf1 ./Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_cortex.o
+ .debug_line    0x000129fc      0xf8d ./Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_dma.o
+ .debug_line    0x00013989      0xb3a ./Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_gpio.o
+ .debug_line    0x000144c3     0x3ace ./Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_i2c.o
+ .debug_line    0x00017f91      0xe30 ./Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_rcc.o
+ .debug_line    0x00018dc1     0x3566 ./Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_tim.o
+ .debug_line    0x0001c327     0x191c ./Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_tim_ex.o
+ .debug_line    0x0001dc43     0x2569 ./Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_uart.o
+ .debug_line    0x000201ac     0x252f ./Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS_V2/cmsis_os2.o
+ .debug_line    0x000226db      0x703 ./Middlewares/Third_Party/FreeRTOS/Source/list.o
+ .debug_line    0x00022dde     0x1697 ./Middlewares/Third_Party/FreeRTOS/Source/queue.o
+ .debug_line    0x00024475     0x1cb7 ./Middlewares/Third_Party/FreeRTOS/Source/tasks.o
+ .debug_line    0x0002612c      0xd71 ./Middlewares/Third_Party/FreeRTOS/Source/timers.o
+ .debug_line    0x00026e9d      0x8b4 ./Middlewares/Third_Party/FreeRTOS/Source/portable/GCC/ARM_CM4F/port.o
+ .debug_line    0x00027751      0x91a ./Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.o
 
 .debug_str      0x00000000    0xb1224
  .debug_str     0x00000000    0xb1224 ./Core/Src/adc.o
@@ -10510,7 +10510,7 @@ LOAD /home/juli/Programas/ST/STM32CubeIDE/plugins/com.st.stm32cube.ide.mcu.exter
  .debug_str     0x000b1224     0x76f7 ./Core/Src/sysmem.o
  .debug_str     0x000b1224    0x94419 ./Core/Src/system_stm32f4xx.o
  .debug_str     0x000b1224    0x9cfef ./Core/Src/tim.o
- .debug_str     0x000b1224    0xa1441 ./Core/Src/usart.o
+ .debug_str     0x000b1224    0xa145d ./Core/Src/usart.o
  .debug_str     0x000b1224       0x6b ./Core/Startup/startup_stm32f411retx.o
  .debug_str     0x000b1224    0x9ddfa ./Drivers/BSP/Components/vl53l0x/vl53l0x_api.o
  .debug_str     0x000b1224    0x9ce3b ./Drivers/BSP/Components/vl53l0x/vl53l0x_api_calibration.o

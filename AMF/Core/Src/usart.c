@@ -201,11 +201,13 @@ void HAL_UARTEx_RxEventCallback(UART_HandleTypeDef *huart, uint16_t Size) {
 				// Timer pour boucle de courant 1 kHz
 				HAL_TIM_Base_Stop_IT(&htim2);
 
-				// Timer pour boucle de position 100 Hz
+				// Timer pour boucle de position 12.5 Hz
 				HAL_TIM_Base_Stop_IT(&htim5);
 
 				// Duty PWM en 0%
-				__HAL_TIM_SET_COMPARE(&htim3, TIM_CHANNEL_1, 0);
+				duty = 0.0;
+				puissance = 0.0f;
+				set_pwm_duty(duty);
 				break;
 
 			// Changer P du PID

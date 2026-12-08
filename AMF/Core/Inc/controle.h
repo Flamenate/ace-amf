@@ -27,6 +27,4 @@ void pid_set_p(float P);
 void pid_set_i(float I);
 void iir_set_alpha(float new_alpha);
 
-extern VL53L0X_Error status;
-
 #endif /* INC_CONTROLE_H_ */
