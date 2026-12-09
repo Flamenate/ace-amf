@@ -207,8 +207,8 @@ void ctrl_courant(void *argument)
 
 		set_pwm_duty(duty);
 
-		// P = V * I * duty, car la tension va etre soit Vcc soit 0V parce on fait PWM duty = CCR / ARR
-		puissance = tension_fil * tension_fil * duty / R;
+		// P = V * I (Le valeur de courant est moyenné par une filtre IIR)
+		puissance = tension_fil * courant;
 	}
   /* USER CODE END ctrl_courant */
 }

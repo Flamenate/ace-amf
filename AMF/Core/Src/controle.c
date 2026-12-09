@@ -8,6 +8,7 @@
 static float pid_p = P_pos;
 static float pid_i = I_pos;
 static float alpha = IIR_ALPHA;
+static float alpha_courant = IIR_ALPHA_COURANT;
 
 #define VL53L0X_I2C_ADDR_8BIT        0x52U                          /* 0x29 << 1 */
 #define VL53L0X_TIMING_BUDGET_US     20000UL                        /* mínimo de la API */
@@ -27,7 +28,8 @@ void HAL_ADC_ConvCpltCallback(ADC_HandleTypeDef *hadc) {
 	// Convertion lecture ADC a courant en ampere
 	// adc_raw[0] contient la conversion de la sortie du ampli pour mesurer la courant
 	// adc_raw[1] contient la conversion de la tension d'alimentation du fil
-	courant = I_MAX * ((float)adc_raw[0] / ADC_I_MAX);
+	float xn = I_MAX * ((float)adc_raw[0] / ADC_I_MAX);
+	courant = iir_courant(xn);
 	tension_fil = VCC * ((float)adc_raw[1] / ADC_V_MAX);
 
 	HAL_ADC_Start_DMA(&hadc1, (uint32_t *)adc_raw, 2);
@@ -107,30 +109,7 @@ VL53L0X_Error VL53L0X_Init(VL53L0X_Dev_t *dev)
 
     return VL53L0X_ERROR_NONE;
 }
-/*
-vl53_status_t vl53l0x_read(uint16_t *dist_mm)
-{
-    VL53L0X_RangingMeasurementData_t data;
-    uint8_t ready = 0;
 
-    if (VL53L0X_GetMeasurementDataReady(pDev, &ready) != VL53L0X_ERROR_NONE)
-        return VL53_ERROR;
-    if (!ready)
-        return VL53_NOT_READY;
-
-    if (VL53L0X_GetRangingMeasurementData(pDev, &data) != VL53L0X_ERROR_NONE)
-        return VL53_ERROR;
-
-
-    VL53L0X_ClearInterruptMask(pDev, VL53L0X_REG_SYSTEM_INTERRUPT_GPIO_NEW_SAMPLE_READY);
-
-    if (data.RangeStatus != 0)
-        return VL53_INVALID;
-
-    *dist_mm = data.RangeMilliMeter;
-    return VL53_OK;
-}
-*/
 float pid_position(float erreur) {
 	static int16_t prev_erreur = 0;
 	static float integrale = 0;
@@ -175,6 +154,13 @@ uint16_t iir(float x) {
 	float y = position + alpha * (x - position);
 
 	return (uint16_t)y;
+}
+
+float iir_courant(float x) {
+	// yn = yn-1 + alpha * (xn - yn-1)  yn-1 est la dernier sortie du filtre -> position
+	float y = courant + alpha_courant * (x - courant);
+
+	return y;
 }
 
 void set_pwm_duty(float duty) {
